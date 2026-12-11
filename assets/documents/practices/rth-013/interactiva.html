@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Carta de Roles y Responsabilidades (Matriz RACI) | Kit Role to Hire · UGB</title>
+<!-- Tipografías editoriales: Poppins (títulos/badges), Inter (cuerpo/tablas) y JetBrains Mono (códigos/métricas) -->
+
+
+
+<style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO INSTITUCIONAL — UNIVERSIDAD GERARDO BARRIOS (UGB)
+       Estilo editorial suizo limpio y moderno (cero neón, cero degradados pesados)
+       ========================================================================== */
+    :root {
+      --ugb-navy: #0F2D6B;        /* Azul Cobalto primario */
+      --ugb-blue: #1B4596;        /* Azul profundo secundario */
+      --ugb-blue-soft: #EFF4FF;   /* Fondo azul muy suave */
+      --ugb-crimson: #B91C2E;     /* Carmesí acento/alerta */
+      --ugb-crimson-soft: #FEF2F2;
+      --ugb-emerald: #047857;     /* Esmeralda éxito/validado */
+      --ugb-emerald-soft: #ECFDF5;
+      --ugb-amber: #B45309;       /* Ámbar advertencia/consultado */
+      --ugb-amber-soft: #FFFBEB;
+
+      --slate-900: #0F172A;       /* Texto principal */
+      --slate-700: #334155;       /* Cuerpo */
+      --slate-600: #475569;       /* Informado / neutro oscuro */
+      --slate-500: #64748B;       /* Texto secundario */
+      --slate-300: #CBD5E1;       /* Borde medio */
+      --slate-200: #E2E8F0;       /* Bordes y fondo pantalla */
+      --slate-50: #F8FAFC;        /* Fondos sutiles */
+      --white: #FFFFFF;           /* Hoja */
+
+      --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--slate-200);
+      color: var(--slate-700);
+      font-family: var(--font-body);
+      font-size: 9.8px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR FLOTANTE (.no-print)
+       ========================================================================== */
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 54px;
+      background-color: var(--ugb-navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--ugb-crimson);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .toolbar-badge {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background-color: var(--ugb-crimson);
+      color: var(--white);
+      padding: 3px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .toolbar-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-toolbar {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print {
+      background-color: var(--white);
+      color: var(--ugb-navy);
+    }
+
+    .btn-print:hover {
+      background-color: var(--ugb-blue-soft);
+    }
+
+    .btn-download {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-download:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ==========================================================================
+       CONTENEDOR DE 3 PÁGINAS TAMAÑO CARTA (US LETTER: 215.9mm x 279.4mm)
+       ========================================================================== */
+    .pages-stage {
+      padding: 76px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .page {
+      width: 215.9mm;
+      height: 279.4mm;
+      padding: 12mm 15mm 11mm 15mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+      border: 1px solid var(--slate-300);
+      overflow: hidden;
+    }
+
+    .page-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Banda superior institucional bicolor */
+    .top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--ugb-navy);
+      display: flex;
+    }
+
+    .top-accent::after {
+      content: "";
+      width: 34mm;
+      height: 100%;
+      background: var(--ugb-crimson);
+      margin-left: auto;
+    }
+
+    /* ==========================================================================
+       ENCABEZADO PRINCIPAL (PÁGINA 1) Y ENCABEZADO INTERIOR (PÁGINAS 2 Y 3)
+       ========================================================================== */
+    .doc-header {
+      padding-bottom: 9px;
+      border-bottom: 1.5px solid var(--ugb-navy);
+      margin-bottom: 9px;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ugb-blue);
+    }
+
+    .code-badge {
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background-color: var(--ugb-navy);
+      color: var(--white);
+      padding: 2.5px 9px;
+      border-radius: 3px;
+      border-left: 3px solid var(--ugb-crimson);
+      white-space: nowrap;
+    }
+
+    .doc-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ugb-navy);
+      margin: 0 0 3px;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .doc-subtitle {
+      font-size: 9.8px;
+      color: var(--slate-700);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Cinta de metadatos (5 columnas limpias) */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: 0.9fr 1fr 0.9fr 1.1fr 1.15fr;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 5px;
+      margin-bottom: 11px;
+    }
+
+    .meta-cell {
+      padding: 6px 9px;
+      border-right: 1px solid var(--slate-200);
+    }
+
+    .meta-cell:last-child {
+      border-right: none;
+    }
+
+    .meta-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 7px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ugb-blue);
+      margin-bottom: 1px;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--slate-900);
+      line-height: 1.25;
+    }
+
+    /* Encabezado compacto de páginas interiores */
+    .inner-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 11px;
+    }
+
+    .inner-left {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      letter-spacing: 0.02em;
+    }
+
+    .inner-right {
+      font-family: var(--font-display);
+      font-size: 8.2px;
+      font-weight: 700;
+      color: var(--ugb-crimson);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       SECCIONES Y TIPOGRAFÍA EDITORIAL
+       ========================================================================== */
+    .section {
+      margin-bottom: 11px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 7px;
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-num {
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--white);
+      background-color: var(--ugb-navy);
+      padding: 1.5px 6px;
+      border-radius: 3px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 6px;
+      color: var(--slate-700);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       PÁGINA 1: COMPARATIVO 2 COLUMNAS, SVG RACI Y CALLOUT VALORES
+       ========================================================================== */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 7px;
+    }
+
+    .compare-box {
+      border-radius: 5px;
+      padding: 8px 10px;
+      border: 1px solid var(--slate-200);
+      border-top-width: 3px;
+    }
+
+    .compare-box.is-without {
+      background-color: var(--ugb-crimson-soft);
+      border-color: #FECACA;
+      border-top-color: var(--ugb-crimson);
+    }
+
+    .compare-box.is-with {
+      background-color: var(--ugb-emerald-soft);
+      border-color: #A7F3D0;
+      border-top-color: var(--ugb-emerald);
+    }
+
+    .compare-title {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .compare-box.is-without .compare-title { color: var(--ugb-crimson); }
+    .compare-box.is-with .compare-title { color: var(--ugb-emerald); }
+
+    .compare-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 9px;
+      line-height: 1.42;
+      color: var(--slate-700);
+    }
+
+    .compare-list li {
+      margin-bottom: 3px;
+    }
+
+    .compare-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Contenedor SVG */
+    .svg-frame {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 7px 8px 6px;
+    }
+
+    .svg-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Callout Valores Operativos */
+    .values-callout {
+      margin-top: auto;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--ugb-navy);
+      border-radius: 5px;
+      padding: 8px 11px;
+    }
+
+    .values-head {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0 0 6px;
+    }
+
+    .values-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .val-pill {
+      font-family: var(--font-display);
+      font-size: 8px;
+      font-weight: 600;
+      color: var(--ugb-navy);
+      background-color: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      padding: 4px 4px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .values-note {
+      font-size: 8.8px;
+      color: var(--slate-500);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       PÁGINA 2: 5 PASOS NUMERADOS Y EJEMPLO APLICADO
+       ========================================================================== */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      align-items: start;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 5px;
+      padding: 7px 10px;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--ugb-navy);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 9.8px;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0;
+    }
+
+    .step-time {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 600;
+      color: var(--ugb-crimson);
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      padding: 1px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .step-desc {
+      font-size: 9.2px;
+      line-height: 1.42;
+      color: var(--slate-700);
+      margin: 0;
+    }
+
+    .example-context {
+      font-size: 9.2px;
+      color: var(--slate-700);
+      background-color: var(--ugb-blue-soft);
+      border-left: 3px solid var(--ugb-blue);
+      padding: 5.5px 10px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 8px;
+    }
+
+    /* Tabla RACI de Ejemplo */
+    .raci-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--slate-300);
+      font-size: 8.8px;
+    }
+
+    .raci-table thead th {
+      background-color: var(--ugb-navy);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 8.2px;
+      font-weight: 600;
+      padding: 6.5px 7px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .raci-table thead th:first-child {
+      text-align: left;
+      padding-left: 9px;
+    }
+
+    .raci-table thead th:last-child {
+      border-right: none;
+    }
+
+    .raci-table tbody td {
+      padding: 6px 6px;
+      border-bottom: 1px solid var(--slate-200);
+      border-right: 1px solid var(--slate-200);
+      text-align: center;
+      vertical-align: middle;
+      background-color: var(--white);
+    }
+
+    .raci-table tbody td:first-child {
+      text-align: left;
+      padding-left: 9px;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    .raci-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .raci-table tbody tr:nth-child(even) td {
+      background-color: var(--slate-50);
+    }
+
+    /* Badges de letras RACI */
+    .raci-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 8.2px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+    }
+
+    .raci-r {
+      background-color: var(--ugb-blue-soft);
+      color: var(--ugb-blue);
+      border-color: #BFDBFE;
+    }
+
+    .raci-a {
+      background-color: var(--ugb-crimson-soft);
+      color: var(--ugb-crimson);
+      border-color: #FECACA;
+    }
+
+    .raci-ar {
+      background-color: var(--ugb-navy);
+      color: var(--white);
+      border: 1.5px solid var(--ugb-crimson);
+    }
+
+    .raci-c {
+      background-color: var(--ugb-amber-soft);
+      color: var(--ugb-amber);
+      border-color: #FDE68A;
+    }
+
+    .raci-i {
+      background-color: var(--slate-50);
+      color: var(--slate-600);
+      border-color: var(--slate-300);
+    }
+
+    .raci-empty {
+      background-color: var(--white);
+      color: var(--slate-500);
+      border-color: var(--slate-200);
+    }
+
+    /* Lectura analítica del ejemplo */
+    .analysis-callout {
+      margin-top: 9px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 3.5px solid var(--ugb-blue);
+      border-radius: 4px;
+      padding: 7px 10px;
+    }
+
+    .analysis-title {
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0 0 4px;
+    }
+
+    .analysis-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 8.8px;
+      line-height: 1.4;
+      color: var(--slate-700);
+    }
+
+    .analysis-list li {
+      margin-bottom: 3px;
+    }
+
+    .analysis-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       PÁGINA 3: CONSEJOS 2x2 Y HOJA DE TRABAJO INTERACTIVA
+       ========================================================================== */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tip-card {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 3.5px solid var(--ugb-blue);
+      border-radius: 4px;
+      padding: 6.5px 9px;
+    }
+
+    .tip-card.is-crimson {
+      border-left-color: var(--ugb-crimson);
+    }
+
+    .tip-card h4 {
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0 0 2px;
+    }
+
+    .tip-card p {
+      font-size: 8.5px;
+      line-height: 1.38;
+      color: var(--slate-700);
+      margin: 0;
+    }
+
+    .ws-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ws {
+      font-family: var(--font-body);
+      font-size: 8.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-ws-sample {
+      background-color: var(--ugb-blue-soft);
+      color: var(--ugb-navy);
+      border-color: #BFDBFE;
+    }
+
+    .btn-ws-sample:hover { background-color: #DBEAFE; }
+
+    .btn-ws-clear {
+      background-color: var(--ugb-crimson-soft);
+      color: var(--ugb-crimson);
+      border-color: #FECACA;
+    }
+
+    .btn-ws-clear:hover { background-color: #FEE2E2; }
+
+    .ws-subtitle {
+      font-size: 8.5px;
+      color: var(--slate-500);
+      margin: 0 0 6px;
+    }
+
+    /* Panel Hoja de Trabajo Interactiva */
+    .worksheet-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px dashed var(--slate-300);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background-color: var(--white);
+      min-height: 0;
+    }
+
+    .ws-block-title {
+      font-family: var(--font-display);
+      font-size: 8.2px;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 5px;
+    }
+
+    /* A. Acuerdos de la Carta del Equipo (2x2) */
+    .charter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      margin-bottom: 9px;
+    }
+
+    .ws-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ws-field label {
+      font-family: var(--font-display);
+      font-size: 7.4px;
+      font-weight: 700;
+      color: var(--ugb-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ws-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--slate-300);
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 8.8px;
+      color: var(--slate-900);
+      padding: 2.5px 2px;
+      outline: none;
+    }
+
+    .ws-input:focus {
+      background-color: var(--ugb-blue-soft);
+      border-bottom-color: var(--ugb-blue);
+    }
+
+    /* B. Matriz RACI Editable */
+    .ws-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--slate-300);
+      font-size: 8.5px;
+      margin-bottom: 6px;
+    }
+
+    .ws-table thead th {
+      background-color: var(--ugb-navy);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 7.6px;
+      font-weight: 600;
+      padding: 5px 5px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .ws-table thead th:first-child {
+      text-align: left;
+      padding-left: 7px;
+    }
+
+    .ws-table thead th:last-child {
+      border-right: none;
+    }
+
+    .ws-table tbody td {
+      border-bottom: 1px solid var(--slate-200);
+      border-right: 1px solid var(--slate-200);
+      padding: 3.5px 4px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .ws-table tbody td:first-child {
+      text-align: left;
+      padding-left: 6px;
+    }
+
+    .ws-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .deliv-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 8.4px;
+      color: var(--slate-900);
+      padding: 2px 2px;
+    }
+
+    .deliv-input:focus {
+      background-color: var(--ugb-blue-soft);
+    }
+
+    .raci-btn {
+      width: 34px;
+      height: 22px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--slate-200);
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+
+    .raci-btn:hover {
+      border-color: var(--ugb-navy);
+    }
+
+    .row-status {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 7.2px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .rs-pending { background-color: var(--slate-50); color: var(--slate-500); border-color: var(--slate-300); }
+    .rs-valid   { background-color: var(--ugb-emerald-soft); color: var(--ugb-emerald); border-color: #A7F3D0; }
+    .rs-error   { background-color: var(--ugb-crimson-soft); color: var(--ugb-crimson); border-color: #FECACA; }
+    .rs-warn    { background-color: var(--ugb-amber-soft); color: var(--ugb-amber); border-color: #FDE68A; }
+
+    /* Barra de resumen reactiva */
+    .summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-300);
+      border-radius: 5px;
+      padding: 5.5px 9px;
+      margin-bottom: 8px;
+      font-size: 8.2px;
+      color: var(--slate-700);
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .summary-left strong {
+      font-family: var(--font-display);
+      color: var(--ugb-navy);
+    }
+
+    .load-mono {
+      font-family: var(--font-mono);
+      font-size: 7.8px;
+      color: var(--slate-700);
+    }
+
+    .semaphore-pill {
+      font-family: var(--font-display);
+      font-size: 7.6px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .sem-pending { background-color: var(--white); color: var(--slate-500); border-color: var(--slate-300); }
+    .sem-adjust  { background-color: var(--ugb-crimson-soft); color: var(--ugb-crimson); border-color: #FECACA; }
+    .sem-warn    { background-color: var(--ugb-amber-soft); color: var(--ugb-amber); border-color: #FDE68A; }
+    .sem-ok      { background-color: var(--ugb-emerald-soft); color: var(--ugb-emerald); border-color: #A7F3D0; }
+
+    /* C. Verificación Pre-Firma (3 checkboxes) */
+    .prefirma-box {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 4px;
+      padding: 5px 7px;
+      cursor: pointer;
+      font-size: 8px;
+      line-height: 1.32;
+      color: var(--slate-700);
+      user-select: none;
+    }
+
+    .check-label input[type="checkbox"] {
+      margin: 1px 0 0;
+      accent-color: var(--ugb-emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-label:has(input:checked) {
+      background-color: var(--ugb-emerald-soft);
+      border-color: #A7F3D0;
+      color: var(--ugb-emerald);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA FIJO AL FONDO DE CADA HOJA
+       ========================================================================== */
+    .page-footer {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.2px;
+      color: var(--slate-500);
+    }
+
+    .page-footer strong {
+      color: var(--ugb-navy);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       CALIBRACIÓN ESTRICTA DE IMPRESIÓN / PDF (US LETTER — 3 PÁGINAS EXACTAS)
+       ========================================================================== */
+    @page {
+      size: letter;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background-color: var(--white) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .pages-stage {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .page {
+        width: 215.9mm !important;
+        height: 279.4mm !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      input::placeholder {
+        color: transparent !important;
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .pages-stage {
+        align-items: flex-start;
+        overflow-x: auto;
+      }
+      .toolbar {
+        padding: 0 12px;
+      }
+      .toolbar-title {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- ========================================================================
+       BARRA SUPERIOR FLOTANTE (.no-print)
+       ======================================================================== -->
+<header class="toolbar no-print" role="banner">
+<div class="toolbar-left">
+<span class="toolbar-badge">KIT ROLE TO HIRE · UGB</span>
+<span class="toolbar-title">Carta de Roles y Responsabilidades (Matriz RACI)</span>
+</div>
+<div class="toolbar-actions">
+<button class="btn-toolbar btn-print" id="btnPrintPdf" title="Guardar como PDF o imprimir en tamaño Carta" type="button">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect height="8" width="12" x="6" y="14"></rect>
+</svg>
+        Guardar como PDF / Imprimir
+      </button>
+<button class="btn-toolbar btn-download" id="btnDownloadHtml" title="Descargar archivo HTML autónomo" type="button">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+        Descargar archivo .HTML
+      </button>
+</div>
+</header>
+<main class="pages-stage">
+<!-- ======================================================================
+         PÁGINA 1: FUNDAMENTO TEÓRICO, VALOR Y ANATOMÍA VISUAL RACI
+         ====================================================================== -->
+<article class="page" id="page-1">
+<div class="top-accent"></div>
+<div class="page-content">
+<!-- 1. Encabezado institucional -->
+<header class="doc-header">
+<div class="eyebrow-row">
+<span class="eyebrow">UNIVERSIDAD GERARDO BARRIOS · FACULTAD DE CIENCIA Y TECNOLOGÍA · KIT PEDAGÓGICO ROLE TO HIRE</span>
+<span class="code-badge">ISW I · GOBERNANZA DE EQUIPO</span>
+</div>
+<h1 class="doc-title">Carta de Roles y Responsabilidades (Matriz RACI)</h1>
+<p class="doc-subtitle">Cómo formalizar acuerdos operativos, clarificar quién ejecuta y quién aprueba cada entregable, y prevenir cuellos de botella en una célula ágil de desarrollo.</p>
+</header>
+<!-- 2. Cinta de metadatos (5 columnas limpias) -->
+<div class="meta-strip">
+<div class="meta-cell">
+<span class="meta-label">Asignatura</span>
+<span class="meta-value">ISW I / ISW II</span>
+</div>
+<div class="meta-cell">
+<span class="meta-label">Momento</span>
+<span class="meta-value">Inicio / Sprint 0</span>
+</div>
+<div class="meta-cell">
+<span class="meta-label">Duración</span>
+<span class="meta-value">45 – 60 min</span>
+</div>
+<div class="meta-cell">
+<span class="meta-label">Roles clave</span>
+<span class="meta-value">Toda la célula ágil</span>
+</div>
+<div class="meta-cell">
+<span class="meta-label">Entregable</span>
+<span class="meta-value">Carta + Matriz RACI</span>
+</div>
+</div>
+<!-- 3. Sección 01 · Fundamento teórico -->
+<section class="section">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">01</span>
+<h2 class="section-title">Fundamento teórico: ¿Qué es y por qué importa?</h2>
+</div>
+</div>
+<p>
+            Esta práctica integra dos artefactos clave de la gestión de equipos de proyecto: la <strong>Carta del Equipo (Team Charter)</strong> —que formaliza la visión compartida, las normas de convivencia, los horarios y los canales de comunicación— y la <strong>Matriz de Asignación de Responsabilidades (RACI)</strong> —que vincula cada entregable crítico con los 5 roles de la célula ágil (<em>PO/SM, UX/UI, Front-End, Back-End y QA</em>)—. Mientras el Tablero de Superhéroes muestra <em>qué sabe hacer</em> cada integrante, la Matriz RACI establece con claridad <em>quién responde por qué</em> en cada entrega.
+          </p>
+<div class="compare-grid">
+<div class="compare-box is-without">
+<h3 class="compare-title">Sin Carta ni Matriz RACI</h3>
+<ul class="compare-list">
+<li>«Yo pensé que tú lo hacías» y entregables huérfanos al cierre del sprint.</li>
+<li>Cuellos de botella por un solo integrante asumiendo todo el trabajo.</li>
+<li>Decisiones bloqueadas por falta de un aprobador claro y reconocido.</li>
+</ul>
+</div>
+<div class="compare-box is-with">
+<h3 class="compare-title">Con Carta de Roles + RACI</h3>
+<ul class="compare-list">
+<li>Trazabilidad clara de ejecución y aprobación por cada entregable.</li>
+<li>Carga distribuida y visible entre los 5 roles de la célula ágil.</li>
+<li>Acuerdos explícitos para manejar atrasos y conflictos con respeto.</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 4. Sección 02 · Anatomía visual del modelo RACI (SVG) -->
+<section class="section">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">02</span>
+<h2 class="section-title">Anatomía visual del modelo RACI y reglas de salud</h2>
+</div>
+</div>
+<div class="svg-frame">
+<svg aria-label="Anatomía visual del modelo RACI (Responsible, Accountable, Consulted, Informed) y 4 reglas de validación" class="svg-diagram" role="img" viewbox="0 0 740 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<style>
+                  .r-let  { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; }
+                  .r-ttl  { font-family: 'Poppins', sans-serif; font-size: 9px; font-weight: 700; fill: #0F172A; }
+                  .r-sub  { font-family: 'Inter', sans-serif; font-size: 7.4px; font-weight: 600; fill: #64748B; }
+                  .r-dsc  { font-family: 'Inter', sans-serif; font-size: 7.8px; font-weight: 400; fill: #334155; }
+                  .r-hdr  { font-family: 'Poppins', sans-serif; font-size: 8px; font-weight: 700; fill: #0F2D6B; letter-spacing: 0.4px; }
+                  .r-rnum { font-family: 'Poppins', sans-serif; font-size: 7.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+                  .r-rtxt { font-family: 'Inter', sans-serif; font-size: 7.5px; font-weight: 500; fill: #334155; }
+                </style>
+</defs>
+<!-- Línea base editorial conectando los 4 módulos -->
+<line stroke="#CBD5E1" stroke-width="2" x1="95" x2="645" y1="62" y2="62"></line>
+<!-- Módulo R · Responsible -->
+<rect fill="#FFFFFF" height="104" rx="5" stroke="#1B4596" stroke-width="1.2" width="174" x="8" y="10"></rect>
+<rect fill="#1B4596" height="4" rx="2" width="174" x="8" y="10"></rect>
+<rect fill="#1B4596" height="30" rx="5" width="30" x="18" y="23"></rect>
+<text class="r-let" x="33" y="44">R</text>
+<text class="r-ttl" x="56" y="34">Responsible</text>
+<text class="r-sub" x="56" y="46">Responsable</text>
+<text class="r-dsc" x="18" y="69">Ejecuta la tarea o construye</text>
+<text class="r-dsc" x="18" y="81">el entregable. Puede haber</text>
+<text class="r-dsc" style="font-weight:600; fill:#1B4596;" x="18" y="93">1 o más por fila.</text>
+<!-- Módulo A · Accountable -->
+<rect fill="#FEF2F2" height="104" rx="5" stroke="#B91C2E" stroke-width="1.3" width="174" x="191" y="10"></rect>
+<rect fill="#B91C2E" height="4" rx="2" width="174" x="191" y="10"></rect>
+<rect fill="#B91C2E" height="30" rx="5" width="30" x="201" y="23"></rect>
+<text class="r-let" x="216" y="44">A</text>
+<text class="r-ttl" style="fill:#B91C2E;" x="239" y="34">Accountable</text>
+<text class="r-sub" x="239" y="46">Aprobador</text>
+<text class="r-dsc" x="201" y="69">Rinde cuentas y aprueba la</text>
+<text class="r-dsc" x="201" y="81">versión final del entregable.</text>
+<text class="r-dsc" style="font-weight:700; fill:#B91C2E;" x="201" y="93">¡ESTRICTAMENTE 1 por fila!</text>
+<!-- Módulo C · Consulted -->
+<rect fill="#FFFFFF" height="104" rx="5" stroke="#B45309" stroke-width="1.2" width="174" x="374" y="10"></rect>
+<rect fill="#B45309" height="4" rx="2" width="174" x="374" y="10"></rect>
+<rect fill="#B45309" height="30" rx="5" width="30" x="384" y="23"></rect>
+<text class="r-let" x="399" y="44">C</text>
+<text class="r-ttl" style="fill:#B45309;" x="422" y="34">Consulted</text>
+<text class="r-sub" x="422" y="46">Consultado</text>
+<text class="r-dsc" x="384" y="69">Aporta criterio técnico antes</text>
+<text class="r-dsc" x="384" y="81">de cerrar la tarea.</text>
+<text class="r-dsc" style="font-weight:600; fill:#B45309;" x="384" y="93">Comunicación en doble vía.</text>
+<!-- Módulo I · Informed -->
+<rect fill="#FFFFFF" height="104" rx="5" stroke="#475569" stroke-width="1.2" width="175" x="557" y="10"></rect>
+<rect fill="#475569" height="4" rx="2" width="175" x="557" y="10"></rect>
+<rect fill="#475569" height="30" rx="5" width="30" x="567" y="23"></rect>
+<text class="r-let" x="582" y="44">I</text>
+<text class="r-ttl" style="fill:#475569;" x="605" y="34">Informed</text>
+<text class="r-sub" x="605" y="46">Informado</text>
+<text class="r-dsc" x="567" y="69">Recibe el avance o resultado</text>
+<text class="r-dsc" x="567" y="81">final sin frenar la ejecución.</text>
+<text class="r-dsc" style="font-weight:600; fill:#475569;" x="567" y="93">Comunicación unidireccional.</text>
+<!-- Franja inferior: 4 Reglas de Validación -->
+<rect fill="#EFF4FF" height="73" rx="5" stroke="#CBD5E1" stroke-width="1" width="724" x="8" y="124"></rect>
+<text class="r-hdr" x="20" y="139">4 REGLAS DE VALIDACIÓN DE UNA MATRIZ RACI SALUDABLE</text>
+<!-- Regla 1 -->
+<circle cx="28" cy="156" fill="#B91C2E" r="7.5"></circle>
+<text class="r-rnum" x="28" y="159">1</text>
+<text class="r-rtxt" x="42" y="159"><tspan fill="#0F172A" font-weight="700">Exactamente una «A» por fila:</tspan> evita vacíos o choque de autoridad.</text>
+<!-- Regla 2 -->
+<circle cx="386" cy="156" fill="#1B4596" r="7.5"></circle>
+<text class="r-rnum" x="386" y="159">2</text>
+<text class="r-rtxt" x="400" y="159"><tspan fill="#0F172A" font-weight="700">Al menos una «R» por fila:</tspan> asegura que alguien ejecute el entregable.</text>
+<!-- Regla 3 -->
+<circle cx="28" cy="180" fill="#B45309" r="7.5"></circle>
+<text class="r-rnum" x="28" y="183">3</text>
+<text class="r-rtxt" x="42" y="183"><tspan fill="#0F172A" font-weight="700">No abusar de «C»:</tspan> demasiadas consultas frenan el ritmo del sprint.</text>
+<!-- Regla 4 -->
+<circle cx="386" cy="180" fill="#047857" r="7.5"></circle>
+<text class="r-rnum" x="386" y="183">4</text>
+<text class="r-rtxt" x="400" y="183"><tspan fill="#0F172A" font-weight="700">Balance vertical:</tspan> ningún rol debe acaparar todas las «R» y «A».</text>
+</svg>
+</div>
+</section>
+<!-- 5. Bloque complementario · Valores operativos de la Carta del Equipo -->
+<div class="values-callout">
+<h3 class="values-head">Valores operativos de la Carta del Equipo</h3>
+<div class="values-pills">
+<span class="val-pill">Transparencia</span>
+<span class="val-pill">Integridad</span>
+<span class="val-pill">Respeto</span>
+<span class="val-pill">Discurso positivo</span>
+<span class="val-pill">Apoyo mutuo</span>
+<span class="val-pill">Celebración del éxito</span>
+</div>
+<p class="values-note">
+            La Matriz RACI aporta estructura operativa para saber quién ejecuta y quién aprueba; estos seis principios sostienen la confianza diaria y el respeto dentro de la célula.
+          </p>
+</div>
+</div>
+<footer class="page-footer">
+<span><strong>Kit Pedagógico Role to Hire · Universidad Gerardo Barrios</strong></span>
+<span><strong>Página 1 de 3</strong></span>
+</footer>
+</article>
+<!-- ======================================================================
+         PÁGINA 2: GUÍA OPERATIVA PASO A PASO + EJEMPLO APLICADO
+         ====================================================================== -->
+<article class="page" id="page-2">
+<div class="top-accent"></div>
+<div class="page-content">
+<!-- 1. Encabezado compacto de página interior -->
+<header class="inner-header">
+<span class="inner-left">CARTA DE ROLES Y RESPONSABILIDADES (MATRIZ RACI)</span>
+<span class="inner-right">GUÍA DE PRÁCTICA · ISW I</span>
+</header>
+<!-- 2. Sección 03 · Cómo llevarla a cabo paso a paso -->
+<section class="section">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">03</span>
+<h2 class="section-title">Cómo llevarla a cabo paso a paso</h2>
+</div>
+</div>
+<div class="steps-list">
+<div class="step-card">
+<div class="step-badge">01</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Alinear propósito y acuerdos de convivencia</h3>
+<span class="step-time">10 min</span>
+</div>
+<p class="step-desc">Definir el canal oficial de comunicación (Microsoft Teams / Azure DevOps), el tiempo máximo de respuesta esperado, un horario base de trabajo compatible con clases y el protocolo concreto si alguien se bloquea o no podrá cumplir una fecha.</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-badge">02</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Listar entregables clave del proyecto o sprint</h3>
+<span class="step-time">10 min</span>
+</div>
+<p class="step-desc">Escribir en las filas los entregables y ceremonias críticas (evitando micro-tareas): Backlog e Historias de Usuario, Prototipo en Figma, Modelo de BD y API, Interfaces Front-End, Plan y Casos de Prueba, y Despliegue/Demo del Sprint.</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-badge">03</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Asignar letras R, A, C e I por consenso</h3>
+<span class="step-time">15 min</span>
+</div>
+<p class="step-desc">Recorrer fila por fila con toda la célula presente. Primero elegir al único <strong>A</strong> (quien valida calidad y entrega final), luego al/los <strong>R</strong> (quienes construyen el entregable), y finalmente definir quiénes serán <strong>C</strong> e <strong>I</strong>.</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-badge">04</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Auditar la matriz en horizontal y vertical</h3>
+<span class="step-time">10 min</span>
+</div>
+<p class="step-desc">Realizar una revisión horizontal (cada fila tiene exactamente una <strong>A</strong> y mínimo una <strong>R</strong>) y una revisión vertical (ningún compañero queda sobrecargado como «héroe único» ni desconectado con puras «I»).</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-badge">05</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Documentar, acordar y mantenerla viva</h3>
+<span class="step-time">5 min</span>
+</div>
+<p class="step-desc">Subir la carta y la matriz al canal general del equipo en Teams o al repositorio del proyecto. Revisarla al cerrar cada Sprint si cambian prioridades, roles de apoyo o la disponibilidad académica del equipo.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Sección 04 · Ejemplo aplicado -->
+<section class="section" style="margin-bottom: 0; margin-top: auto;">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">04</span>
+<h2 class="section-title">Ejemplo aplicado: Célula Ágil #04 (Plataforma de Reservas de Laboratorios UGB)</h2>
+</div>
+</div>
+<div class="example-context">
+<strong>Contexto:</strong> Ejemplo real de distribución de responsabilidades para un sprint de desarrollo con los 5 roles del enfoque <em>Role to Hire</em>.
+          </div>
+<table aria-label="Ejemplo de Matriz RACI de la Célula Ágil 04" class="raci-table">
+<thead>
+<tr>
+<th style="width: 40%;">Entregable / Actividad clave</th>
+<th style="width: 12%;">PO / SM</th>
+<th style="width: 12%;">UX / UI</th>
+<th style="width: 12%;">Front-End</th>
+<th style="width: 12%;">Back-End</th>
+<th style="width: 12%;">QA / Tester</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Product Backlog, HUs y Criterios de Aceptación</td>
+<td><span class="raci-pill raci-ar">A/R</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+</tr>
+<tr>
+<td>2. Wireframes y Prototipo Interactivo (Figma)</td>
+<td><span class="raci-pill raci-a">A</span></td>
+<td><span class="raci-pill raci-r">R</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-i">I</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+</tr>
+<tr>
+<td>3. Modelo de Base de Datos y Endpoints API</td>
+<td><span class="raci-pill raci-i">I</span></td>
+<td><span class="raci-pill raci-i">I</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-ar">A/R</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+</tr>
+<tr>
+<td>4. Interfaces Web e Integración con API</td>
+<td><span class="raci-pill raci-i">I</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-ar">A/R</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-i">I</span></td>
+</tr>
+<tr>
+<td>5. Plan, Casos de Prueba y Reporte de Bugs</td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-i">I</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-c">C</span></td>
+<td><span class="raci-pill raci-ar">A/R</span></td>
+</tr>
+<tr>
+<td>6. Demo del Incremento (Sprint Review)</td>
+<td><span class="raci-pill raci-a">A</span></td>
+<td><span class="raci-pill raci-r">R</span></td>
+<td><span class="raci-pill raci-r">R</span></td>
+<td><span class="raci-pill raci-r">R</span></td>
+<td><span class="raci-pill raci-r">R</span></td>
+</tr>
+</tbody>
+</table>
+<div class="analysis-callout">
+<h3 class="analysis-title">Lectura analítica del ejemplo</h3>
+<ul class="analysis-list">
+<li><strong>Un solo A por fila:</strong> En la Demo todos ejecutan (<strong>R</strong>), pero el PO/SM es el único <strong>A</strong> que garantiza que el guion y el incremento estén listos.</li>
+<li><strong>Consultas estratégicas (C):</strong> Front-End es <strong>C</strong> en el diseño de APIs (evita incompatibilidades de JSON) y QA es <strong>C</strong> en las HUs (verifica que sean testeables desde el inicio).</li>
+<li><strong>Sin héroe único:</strong> Cada rol técnico lidera (<strong>A/R</strong>) su propio entregable de especialidad, manteniendo una carga equilibrada.</li>
+</ul>
+</div>
+</section>
+</div>
+<footer class="page-footer">
+<span><strong>Kit Pedagógico Role to Hire · Universidad Gerardo Barrios</strong></span>
+<span><strong>Página 2 de 3</strong></span>
+</footer>
+</article>
+<!-- ======================================================================
+         PÁGINA 3: CONSEJOS "DE ESTUDIANTE A ESTUDIANTE" + HOJA DE TRABAJO INTERACTIVA
+         ====================================================================== -->
+<article class="page" id="page-3">
+<div class="top-accent"></div>
+<div class="page-content">
+<!-- 1. Encabezado compacto de página interior -->
+<header class="inner-header">
+<span class="inner-left">CARTA DE ROLES Y RESPONSABILIDADES (MATRIZ RACI)</span>
+<span class="inner-right">GUÍA DE PRÁCTICA · ISW I</span>
+</header>
+<!-- 2. Sección 05 · Consejos "De estudiante a estudiante" -->
+<section class="section" style="margin-bottom: 9px;">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">05</span>
+<h2 class="section-title">Consejos «De estudiante a estudiante»</h2>
+</div>
+</div>
+<div class="tips-grid">
+<div class="tip-card is-crimson">
+<h4>01 · No confundas ejecutar (R) con aprobar (A)</h4>
+<p>Varios pueden programar o diseñar juntos, pero si nadie es el único <strong>A</strong>, todos asumirán que otro subió la versión final.</p>
+</div>
+<div class="tip-card">
+<h4>02 · Tener una «I» no es permiso para desaparecer</h4>
+<p>Estar informado significa que no frenas esa decisión, pero debes conocer el avance para no sorprenderte al momento de integrar.</p>
+</div>
+<div class="tip-card is-crimson">
+<h4>03 · Acuerda las reglas de crisis en frío</h4>
+<p>Definir desde el día 1 qué pasa si alguien no responde en 24 horas evita discusiones personales en plena semana de parciales.</p>
+</div>
+<div class="tip-card">
+<h4>04 · Actualízala si cambia la carga del ciclo</h4>
+<p>Si un compañero tiene proyecto pesado o exámenes una semana, renegocien las <strong>R</strong> a tiempo en lugar de esperar al día de la entrega.</p>
+</div>
+</div>
+</section>
+<!-- 3. Sección 06 · Hoja de Trabajo Interactiva -->
+<section class="section" style="flex: 1; display: flex; flex-direction: column; margin-bottom: 0; min-height: 0;">
+<div class="section-head" style="margin-bottom: 5px;">
+<div class="section-head-left">
+<span class="section-num">06</span>
+<h2 class="section-title">Hoja de Trabajo Interactiva: Carta de Equipo y Matriz RACI</h2>
+</div>
+<div class="ws-head-actions no-print">
+<button class="btn-ws btn-ws-sample" id="btnLoadSample" title="Rellenar con el caso de la Célula Ágil #04" type="button">Cargar ejemplo</button>
+<button class="btn-ws btn-ws-clear" id="btnClearSheet" title="Vaciar campos y reiniciar la matriz para imprimir en blanco" type="button">Limpiar hoja</button>
+</div>
+</div>
+<p class="ws-subtitle">Haz clic en cada celda de rol para alternar entre <strong>—</strong>, <strong>R</strong>, <strong>A</strong>, <strong>A/R</strong>, <strong>C</strong> e <strong>I</strong>. El auditor valida automáticamente cada fila.</p>
+<div class="worksheet-panel">
+<!-- A. Acuerdos de la Carta del Equipo -->
+<div class="ws-block-title">A. Acuerdos de la Carta del Equipo</div>
+<div class="charter-grid">
+<div class="ws-field">
+<label for="wsTeam">Nombre de la célula / proyecto</label>
+<input class="ws-input" id="wsTeam" placeholder="Ej. Célula Ágil #04 · Reservas de Laboratorios UGB" type="text" value=""/>
+</div>
+<div class="ws-field">
+<label for="wsChannel">Canal oficial y tiempo máx. de respuesta</label>
+<input class="ws-input" id="wsChannel" placeholder="Ej. Microsoft Teams · Máx. 12 horas hábiles" type="text" value=""/>
+</div>
+<div class="ws-field">
+<label for="wsSchedule">Horario base de sincronización</label>
+<input class="ws-input" id="wsSchedule" placeholder="Ej. Lunes, Miércoles y Viernes · 7:30 p.m. (15 min)" type="text" value=""/>
+</div>
+<div class="ws-field">
+<label for="wsProtocol">Protocolo ante bloqueos o atrasos</label>
+<input class="ws-input" id="wsProtocol" placeholder="Ej. Avisar 24h antes en Teams para reasignar apoyo (R)" type="text" value=""/>
+</div>
+</div>
+<!-- B. Matriz RACI Editable con Auditor en Tiempo Real -->
+<div class="ws-block-title">B. Matriz RACI Editable con Auditor en Tiempo Real</div>
+<table aria-label="Matriz RACI interactiva editable" class="ws-table" id="raciMatrix">
+<thead>
+<tr>
+<th style="width: 38%;">Entregable / Actividad clave</th>
+<th style="width: 9.5%;">PO / SM</th>
+<th style="width: 9.5%;">UX / UI</th>
+<th style="width: 9.5%;">Front-End</th>
+<th style="width: 9.5%;">Back-End</th>
+<th style="width: 9.5%;">QA</th>
+<th style="width: 14.5%;">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><input class="deliv-input" placeholder="1. Product Backlog, HUs y Criterios de Aceptación" type="text" value=""/></td>
+<td><button class="raci-btn raci-empty" data-role="0" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="1" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="2" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="3" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="4" data-state="0" type="button">—</button></td>
+<td><span class="row-status rs-pending">Pendiente</span></td>
+</tr>
+<tr>
+<td><input class="deliv-input" placeholder="2. Wireframes y Prototipo Interactivo (Figma)" type="text" value=""/></td>
+<td><button class="raci-btn raci-empty" data-role="0" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="1" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="2" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="3" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="4" data-state="0" type="button">—</button></td>
+<td><span class="row-status rs-pending">Pendiente</span></td>
+</tr>
+<tr>
+<td><input class="deliv-input" placeholder="3. Modelo de Base de Datos y Endpoints API" type="text" value=""/></td>
+<td><button class="raci-btn raci-empty" data-role="0" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="1" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="2" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="3" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="4" data-state="0" type="button">—</button></td>
+<td><span class="row-status rs-pending">Pendiente</span></td>
+</tr>
+<tr>
+<td><input class="deliv-input" placeholder="4. Interfaces Web e Integración con API" type="text" value=""/></td>
+<td><button class="raci-btn raci-empty" data-role="0" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="1" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="2" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="3" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="4" data-state="0" type="button">—</button></td>
+<td><span class="row-status rs-pending">Pendiente</span></td>
+</tr>
+<tr>
+<td><input class="deliv-input" placeholder="5. Plan, Casos de Prueba y Reporte de Bugs" type="text" value=""/></td>
+<td><button class="raci-btn raci-empty" data-role="0" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="1" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="2" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="3" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="4" data-state="0" type="button">—</button></td>
+<td><span class="row-status rs-pending">Pendiente</span></td>
+</tr>
+<tr>
+<td><input class="deliv-input" placeholder="6. Demo del Incremento (Sprint Review)" type="text" value=""/></td>
+<td><button class="raci-btn raci-empty" data-role="0" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="1" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="2" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="3" data-state="0" type="button">—</button></td>
+<td><button class="raci-btn raci-empty" data-role="4" data-state="0" type="button">—</button></td>
+<td><span class="row-status rs-pending">Pendiente</span></td>
+</tr>
+</tbody>
+</table>
+<!-- Barra de resumen reactiva -->
+<div aria-live="polite" class="summary-bar">
+<div class="summary-left">
+<span>Filas válidas: <strong id="validRowsCount">0 / 6</strong></span>
+<span class="load-mono" id="roleLoadText">Carga (R/A): PO:0 · UX:0 · FE:0 · BE:0 · QA:0</span>
+</div>
+<span class="semaphore-pill sem-pending" id="raciSemaphore">Pendiente</span>
+</div>
+<!-- C. Verificación Pre-Firma -->
+<div class="prefirma-box">
+<div class="ws-block-title" style="margin-bottom: 4px;">C. Verificación Pre-Firma</div>
+<div class="checks-grid">
+<label class="check-label">
+<input class="prefirma-chk" type="checkbox"/>
+<span>Cada entregable tiene exactamente una <strong>A</strong> y al menos una <strong>R</strong>.</span>
+</label>
+<label class="check-label">
+<input class="prefirma-chk" type="checkbox"/>
+<span>Ningún rol concentra una sobrecarga desproporcionada de ejecución.</span>
+</label>
+<label class="check-label">
+<input class="prefirma-chk" type="checkbox"/>
+<span>Todos los integrantes conocen y aceptan las normas de convivencia y bloqueos.</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<footer class="page-footer">
+<span><strong>Kit Pedagógico Role to Hire · Universidad Gerardo Barrios</strong></span>
+<span><strong>Página 3 de 3</strong></span>
+</footer>
+</article>
+</main>
+<script>
+    /**
+     * Lógica interactiva autocontenida para la guía "Carta de Roles y Responsabilidades (Matriz RACI)":
+     * 1. Rotación de estados RACI en celdas (—, R, A, A/R, C, I) con actualización visual.
+     * 2. Auditor automático por fila, contadores de carga (R/A) por rol y semáforo global.
+     * 3. Botón "Cargar ejemplo" (Célula Ágil #04) y botón "Limpiar hoja".
+     * 4. Botón "Guardar como PDF / Imprimir" y "Descargar archivo .HTML" sincronizando el DOM.
+     */
+    (function () {
+      const RACI_STATES = [
+        { label: '—',   cls: 'raci-btn raci-empty' },
+        { label: 'R',   cls: 'raci-btn raci-r'     },
+        { label: 'A',   cls: 'raci-btn raci-a'     },
+        { label: 'A/R', cls: 'raci-btn raci-ar'    },
+        { label: 'C',   cls: 'raci-btn raci-c'     },
+        { label: 'I',   cls: 'raci-btn raci-i'     }
+      ];
+
+      const ROLE_KEYS = ['PO', 'UX', 'FE', 'BE', 'QA'];
+
+      const matrixRows      = document.querySelectorAll('#raciMatrix tbody tr');
+      const validRowsCount  = document.getElementById('validRowsCount');
+      const roleLoadText    = document.getElementById('roleLoadText');
+      const raciSemaphore   = document.getElementById('raciSemaphore');
+      const prefirmaChecks  = document.querySelectorAll('.prefirma-chk');
+
+      function applyCellState(btn, stateIdx) {
+        const safeIdx = stateIdx % RACI_STATES.length;
+        const st = RACI_STATES[safeIdx];
+        btn.setAttribute('data-state', String(safeIdx));
+        btn.className = st.cls;
+        btn.textContent = st.label;
+      }
+
+      // Auditoría completa de la matriz RACI
+      function auditMatrix() {
+        let validRows = 0;
+        let activeRows = 0;
+        let errorRows = 0;
+        const loads = [0, 0, 0, 0, 0];
+
+        matrixRows.forEach(function (row) {
+          const buttons = row.querySelectorAll('.raci-btn');
+          const statusEl = row.querySelector('.row-status');
+
+          let countA = 0;
+          let countR = 0;
+          let assignedCount = 0;
+
+          buttons.forEach(function (btn) {
+            const stIdx = parseInt(btn.getAttribute('data-state') || '0', 10);
+            const roleIdx = parseInt(btn.getAttribute('data-role') || '0', 10);
+
+            if (stIdx > 0) assignedCount++;
+            // 'R' (1), 'A' (2), 'A/R' (3)
+            if (stIdx === 1 || stIdx === 3) countR++;
+            if (stIdx === 2 || stIdx === 3) countA++;
+            if (stIdx === 1 || stIdx === 2 || stIdx === 3) {
+              loads[roleIdx]++;
+            }
+          });
+
+          if (!statusEl) return;
+
+          if (assignedCount === 0) {
+            statusEl.className = 'row-status rs-pending';
+            statusEl.textContent = 'Pendiente';
+          } else {
+            activeRows++;
+            if (countA === 1 && countR >= 1) {
+              statusEl.className = 'row-status rs-valid';
+              statusEl.textContent = '✓ Válida';
+              validRows++;
+            } else if (countA === 0) {
+              statusEl.className = 'row-status rs-error';
+              statusEl.textContent = 'Falta A';
+              errorRows++;
+            } else if (countA > 1) {
+              statusEl.className = 'row-status rs-error';
+              statusEl.textContent = '+1 A (conflicto)';
+              errorRows++;
+            } else {
+              // countA === 1 && countR === 0
+              statusEl.className = 'row-status rs-warn';
+              statusEl.textContent = 'Falta R';
+              errorRows++;
+            }
+          }
+        });
+
+        // Actualizar contadores
+        if (validRowsCount) {
+          validRowsCount.textContent = validRows + ' / ' + matrixRows.length;
+        }
+
+        if (roleLoadText) {
+          const summary = ROLE_KEYS.map(function (k, idx) {
+            return k + ':' + loads[idx];
+          }).join(' · ');
+          roleLoadText.textContent = 'Carga (R/A): ' + summary;
+        }
+
+        // Actualizar semáforo global
+        if (raciSemaphore) {
+          const overloaded = loads.some(function (val) { return val >= 4; });
+
+          if (activeRows === 0) {
+            raciSemaphore.className = 'semaphore-pill sem-pending';
+            raciSemaphore.textContent = 'Pendiente';
+          } else if (errorRows > 0) {
+            raciSemaphore.className = 'semaphore-pill sem-adjust';
+            raciSemaphore.textContent = 'Requiere ajustes';
+          } else if (validRows === matrixRows.length && overloaded) {
+            raciSemaphore.className = 'semaphore-pill sem-warn';
+            raciSemaphore.textContent = 'Alerta: sobrecarga de rol';
+          } else if (validRows === matrixRows.length) {
+            raciSemaphore.className = 'semaphore-pill sem-ok';
+            raciSemaphore.textContent = 'Matriz equilibrada ✓';
+          } else {
+            raciSemaphore.className = 'semaphore-pill sem-warn';
+            raciSemaphore.textContent = 'En progreso';
+          }
+        }
+      }
+
+      // 1. Eventos clic en celdas RACI
+      document.querySelectorAll('.raci-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cur = parseInt(btn.getAttribute('data-state') || '0', 10);
+          applyCellState(btn, cur + 1);
+          auditMatrix();
+        });
+      });
+
+      // 2. Botón "Cargar ejemplo" (Célula Ágil #04)
+      const btnSample = document.getElementById('btnLoadSample');
+      if (btnSample) {
+        btnSample.addEventListener('click', function () {
+          try {
+            document.getElementById('wsTeam').value     = 'Célula Ágil #04 · Reservas de Laboratorios UGB';
+            document.getElementById('wsChannel').value  = 'Microsoft Teams · Respuesta máx. 12h';
+            document.getElementById('wsSchedule').value = 'Lun, Mié y Vie · 7:30 p.m. (15 min)';
+            document.getElementById('wsProtocol').value = 'Avisar 24h antes en Teams para reasignar apoyo';
+
+            // Índices: 0='—', 1='R', 2='A', 3='A/R', 4='C', 5='I'
+            const sampleData = [
+              { title: '1. Product Backlog, HUs y Criterios de Aceptación', states: [3, 4, 4, 4, 4] },
+              { title: '2. Wireframes y Prototipo Interactivo (Figma)',     states: [2, 1, 4, 5, 4] },
+              { title: '3. Modelo de Base de Datos y Endpoints API',        states: [5, 5, 4, 3, 4] },
+              { title: '4. Interfaces Web e Integración con API',           states: [5, 4, 3, 4, 5] },
+              { title: '5. Plan, Casos de Prueba y Reporte de Bugs',        states: [4, 5, 4, 4, 3] },
+              { title: '6. Demo del Incremento (Sprint Review)',            states: [2, 1, 1, 1, 1] }
+            ];
+
+            matrixRows.forEach(function (row, idx) {
+              const d = sampleData[idx];
+              if (!d) return;
+              const inp = row.querySelector('.deliv-input');
+              if (inp) inp.value = d.title;
+              row.querySelectorAll('.raci-btn').forEach(function (btn, colIdx) {
+                applyCellState(btn, d.states[colIdx]);
+              });
+            });
+
+            prefirmaChecks.forEach(function (chk) {
+              chk.checked = true;
+            });
+
+            auditMatrix();
+          } catch (err) {
+            console.error('Error al cargar el ejemplo RACI:', err);
+          }
+        });
+      }
+
+      // 3. Botón "Limpiar hoja"
+      const btnClear = document.getElementById('btnClearSheet');
+      if (btnClear) {
+        btnClear.addEventListener('click', function () {
+          try {
+            document.querySelectorAll('.ws-input, .deliv-input').forEach(function (inp) {
+              inp.value = '';
+            });
+            document.querySelectorAll('.raci-btn').forEach(function (btn) {
+              applyCellState(btn, 0);
+            });
+            prefirmaChecks.forEach(function (chk) {
+              chk.checked = false;
+            });
+            auditMatrix();
+          } catch (err) {
+            console.error('Error al limpiar la hoja RACI:', err);
+          }
+        });
+      }
+
+      // 4. Botón "Guardar como PDF / Imprimir"
+      const btnPrint = document.getElementById('btnPrintPdf');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // 5. Botón "Descargar archivo .HTML"
+      const btnDownload = document.getElementById('btnDownloadHtml');
+      if (btnDownload) {
+        btnDownload.addEventListener('click', function () {
+          try {
+            // Sincronizar atributos value y checked en el DOM antes de serializar
+            document.querySelectorAll('input[type="text"]').forEach(function (inp) {
+              inp.setAttribute('value', inp.value);
+            });
+            document.querySelectorAll('input[type="checkbox"]').forEach(function (chk) {
+              if (chk.checked) {
+                chk.setAttribute('checked', 'checked');
+              } else {
+                chk.removeAttribute('checked');
+              }
+            });
+
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Guia_Carta_Roles_Matriz_RACI.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(function () {
+              URL.revokeObjectURL(url);
+            }, 1000);
+          } catch (err) {
+            console.error('Error al descargar el archivo HTML:', err);
+          }
+        });
+      }
+
+      // Inicialización
+      auditMatrix();
+    })();
+  </script>
+</body></html>

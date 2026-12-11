@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Entrevistas a Usuarios y Stakeholders | Role to Hire Kit · UGB</title>
+<!-- Tipografía editorial institucional: Poppins (títulos/etiquetas) e Inter (cuerpo/tablas) -->
+
+
+
+<style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO INSTITUCIONAL — UNIVERSIDAD GERARDO BARRIOS (UGB)
+       Estilo editorial suizo minimalista (sin neón, sin degradados pesados)
+       ========================================================================== */
+    :root {
+      --ugb-navy: #0F2D6B;        /* Azul Cobalto primario */
+      --ugb-blue: #1B4596;        /* Azul secundario */
+      --ugb-crimson: #B91C2E;     /* Acento Carmesí */
+      --ugb-crimson-soft: #FEF2F2;
+      --ugb-tint: #F1F5FB;        /* Tinte azul editorial suave */
+      --ugb-emerald: #047857;     /* Verde éxito sobrio */
+      --ugb-emerald-soft: #ECFDF5;
+      --ugb-amber: #B45309;       /* Ámbar advertencia sobrio */
+      --ugb-amber-soft: #FFFBEB;
+
+      --canvas-bg: #EEF2F6;       /* Fondo en vista pantalla */
+      --page-bg: #FFFFFF;         /* Fondo de hoja */
+      --surface-bg: #F8FAFC;      /* Superficie sutil */
+
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas-bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 8.6pt;
+      line-height: 1.44;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR FIJA (SOLO PANTALLA — .no-print)
+       ========================================================================== */
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 54px;
+      background-color: var(--ugb-navy);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--ugb-crimson);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .toolbar-badge {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background-color: var(--ugb-crimson);
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .toolbar-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-toolbar {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-print {
+      background-color: #FFFFFF;
+      color: var(--ugb-navy);
+    }
+
+    .btn-print:hover {
+      background-color: var(--ugb-tint);
+    }
+
+    .btn-download {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-download:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ==========================================================================
+       CONTENEDOR DE 3 PÁGINAS TAMAÑO CARTA (US LETTER: 215.9mm x 279.4mm)
+       ========================================================================== */
+    .pages-stage {
+      padding: 76px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .page {
+      width: 215.9mm;
+      height: 279.4mm;
+      padding: 14mm 15mm 13mm 15mm;
+      box-sizing: border-box;
+      background-color: var(--page-bg);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Banda institucional superior 5px (#0F2D6B con segmento derecho #B91C2E) */
+    .top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background-color: var(--ugb-navy);
+      display: flex;
+    }
+
+    .top-accent::after {
+      content: "";
+      width: 34mm;
+      height: 100%;
+      background-color: var(--ugb-crimson);
+      margin-left: auto;
+    }
+
+    /* ==========================================================================
+       ENCABEZADO PRINCIPAL (PÁGINA 1) Y RUNNING HEADER (PÁGINAS 2 Y 3)
+       ========================================================================== */
+    .doc-header {
+      padding-bottom: 3.2mm;
+      border-bottom: 1.5px solid var(--ugb-navy);
+      margin-bottom: 3.2mm;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 1.6mm;
+    }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 6.8pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ugb-blue);
+    }
+
+    .header-pill {
+      font-family: var(--font-display);
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background-color: var(--ugb-navy);
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border-left: 3px solid var(--ugb-crimson);
+      white-space: nowrap;
+    }
+
+    .doc-title {
+      font-family: var(--font-display);
+      font-size: 18pt;
+      font-weight: 800;
+      color: var(--ugb-navy);
+      margin: 0 0 1mm;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .doc-subtitle {
+      font-size: 8.6pt;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.38;
+    }
+
+    /* Cinta de metadatos (5 columnas) */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr 1fr 1.05fr 1.2fr;
+      background-color: var(--ugb-tint);
+      border: 1px solid #D5E1F5;
+      border-radius: 5px;
+      margin-bottom: 4mm;
+    }
+
+    .meta-cell {
+      padding: 2mm 2.6mm;
+      border-right: 1px solid #C8D7F0;
+    }
+
+    .meta-cell:last-child {
+      border-right: none;
+    }
+
+    .meta-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 6.1pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ugb-blue);
+      margin-bottom: 0.4mm;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 7.6pt;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.22;
+    }
+
+    /* Running Header compacto (Páginas 2 y 3) */
+    .running-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 2.2mm;
+      border-bottom: 1.5px solid var(--ugb-navy);
+      margin-bottom: 4mm;
+    }
+
+    .running-left {
+      font-family: var(--font-display);
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--ugb-navy);
+    }
+
+    .running-right {
+      font-family: var(--font-display);
+      font-size: 7.2pt;
+      font-weight: 700;
+      color: var(--ugb-crimson);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       SECCIONES Y TIPOGRAFÍA EDITORIAL
+       ========================================================================== */
+    .section {
+      margin-bottom: 3.8mm;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 1.2mm;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 2.4mm;
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-num {
+      font-family: var(--font-display);
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #FFFFFF;
+      background-color: var(--ugb-navy);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 10.3pt;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 2.2mm;
+      color: var(--text-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       PÁGINA 1: COMPARATIVO, DIAGRAMA SVG Y CALLOUT REGLA 80/20
+       ========================================================================== */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5mm;
+      margin-top: 2.2mm;
+    }
+
+    .compare-card {
+      border-radius: 4px;
+      padding: 2.5mm 3.2mm;
+      border: 1px solid var(--border-light);
+      border-left-width: 3.5px;
+    }
+
+    .compare-card.is-without {
+      background-color: var(--ugb-crimson-soft);
+      border-color: #FECACA;
+      border-left-color: var(--ugb-crimson);
+    }
+
+    .compare-card.is-with {
+      background-color: var(--ugb-tint);
+      border-color: #D5E1F5;
+      border-left-color: var(--ugb-blue);
+    }
+
+    .compare-title {
+      font-family: var(--font-display);
+      font-size: 8.2pt;
+      font-weight: 700;
+      margin: 0 0 1mm;
+    }
+
+    .compare-card.is-without .compare-title { color: var(--ugb-crimson); }
+    .compare-card.is-with .compare-title { color: var(--ugb-navy); }
+
+    .compare-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 7.7pt;
+      line-height: 1.38;
+      color: var(--text-secondary);
+    }
+
+    .compare-list li {
+      margin-bottom: 0.7mm;
+    }
+
+    .compare-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .svg-frame {
+      background-color: var(--surface-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 2.2mm 2.8mm;
+    }
+
+    .svg-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Callout Regla de Oro 80/20 */
+    .golden-callout {
+      margin-top: auto;
+      background-color: var(--ugb-tint);
+      border: 1px solid #D5E1F5;
+      border-left: 4px solid var(--ugb-navy);
+      border-radius: 5px;
+      padding: 2.6mm 3.6mm;
+    }
+
+    .golden-title {
+      font-family: var(--font-display);
+      font-size: 8.3pt;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0 0 1.2mm;
+    }
+
+    .golden-text {
+      font-size: 7.8pt;
+      color: var(--text-secondary);
+      margin: 0 0 1.6mm;
+      line-height: 1.38;
+    }
+
+    .golden-contrast {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.8mm;
+      font-size: 7.5pt;
+      line-height: 1.35;
+    }
+
+    .gc-bad {
+      background-color: var(--ugb-crimson-soft);
+      border: 1px solid #FECACA;
+      border-radius: 4px;
+      padding: 1.5mm 2.4mm;
+      color: var(--text-primary);
+    }
+
+    .gc-bad strong { color: var(--ugb-crimson); }
+
+    .gc-good {
+      background-color: var(--ugb-emerald-soft);
+      border: 1px solid #A7F3D0;
+      border-radius: 4px;
+      padding: 1.5mm 2.4mm;
+      color: var(--text-primary);
+    }
+
+    .gc-good strong { color: var(--ugb-emerald); }
+
+    /* ==========================================================================
+       PÁGINA 2: 5 PASOS NUMERADOS Y EJEMPLO APLICADO
+       ========================================================================== */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 8.5mm 1fr;
+      gap: 3mm;
+      align-items: start;
+      background-color: var(--surface-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 2.4mm 3.2mm;
+    }
+
+    .step-num {
+      width: 7.8mm;
+      height: 7.8mm;
+      border-radius: 4px;
+      background-color: var(--ugb-navy);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 8.2pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.2mm;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 0.6mm;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 8.4pt;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0;
+    }
+
+    .step-time {
+      font-family: var(--font-display);
+      font-size: 6.8pt;
+      font-weight: 600;
+      color: var(--ugb-crimson);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      padding: 1px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .step-desc {
+      font-size: 7.8pt;
+      line-height: 1.38;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border-strong);
+      font-size: 7.6pt;
+    }
+
+    .editorial-table thead th {
+      background-color: var(--ugb-navy);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 7pt;
+      font-weight: 600;
+      text-align: left;
+      padding: 2mm 2.2mm;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .editorial-table thead th:last-child { border-right: none; }
+
+    .editorial-table tbody td {
+      padding: 2.1mm 2.2mm;
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      vertical-align: top;
+      line-height: 1.36;
+      color: var(--text-secondary);
+      background-color: #FFFFFF;
+    }
+
+    .editorial-table tbody td:last-child { border-right: none; }
+
+    .editorial-table tbody tr:nth-child(even) td {
+      background-color: var(--surface-bg);
+    }
+
+    .profile-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 6.8pt;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 3px;
+      margin-bottom: 1px;
+      white-space: nowrap;
+    }
+
+    .pt-stake {
+      background-color: var(--ugb-tint);
+      color: var(--ugb-navy);
+      border: 1px solid #C8D7F0;
+    }
+
+    .pt-user {
+      background-color: var(--ugb-crimson-soft);
+      color: var(--ugb-crimson);
+      border: 1px solid #FECACA;
+    }
+
+    .profile-sub {
+      display: block;
+      font-size: 7pt;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .quote-cell {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .reading-box {
+      margin-top: 2.8mm;
+      background-color: var(--ugb-tint);
+      border: 1px solid #D5E1F5;
+      border-left: 3.5px solid var(--ugb-blue);
+      border-radius: 4px;
+      padding: 2.2mm 3.2mm;
+      font-size: 7.6pt;
+      line-height: 1.38;
+      color: var(--text-secondary);
+    }
+
+    .reading-box strong {
+      color: var(--ugb-navy);
+    }
+
+    /* ==========================================================================
+       PÁGINA 3: CONSEJOS 2x2 Y HOJA DE TRABAJO INTERACTIVA
+       ========================================================================== */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.6mm;
+    }
+
+    .tip-card {
+      background-color: var(--surface-bg);
+      border: 1px solid var(--border-light);
+      border-left: 3.5px solid var(--ugb-blue);
+      border-radius: 4px;
+      padding: 2mm 2.8mm;
+    }
+
+    .tip-card.is-crimson {
+      border-left-color: var(--ugb-crimson);
+    }
+
+    .tip-card h4 {
+      font-family: var(--font-display);
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin: 0 0 0.6mm;
+    }
+
+    .tip-card p {
+      font-size: 7.25pt;
+      line-height: 1.34;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .ws-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-ws {
+      font-family: var(--font-body);
+      font-size: 7pt;
+      font-weight: 600;
+      padding: 2.5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-ws-sample {
+      background-color: var(--ugb-tint);
+      color: var(--ugb-navy);
+      border-color: #C8D7F0;
+    }
+
+    .btn-ws-sample:hover { background-color: #DCE8FA; }
+
+    .btn-ws-clear {
+      background-color: var(--ugb-crimson-soft);
+      color: var(--ugb-crimson);
+      border-color: #FECACA;
+    }
+
+    .btn-ws-clear:hover { background-color: #FEE2E2; }
+
+    /* Panel Hoja de Trabajo Interactiva */
+    .worksheet-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 6px;
+      padding: 2.5mm 3mm;
+      background-color: #FFFFFF;
+      min-height: 0;
+    }
+
+    /* Context bar (4 campos compactos) */
+    .ws-meta-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.05fr 0.85fr 1.15fr;
+      gap: 2.8mm;
+      margin-bottom: 2.4mm;
+    }
+
+    .ws-field {
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+    }
+
+    .ws-field label {
+      font-family: var(--font-display);
+      font-size: 6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ugb-blue);
+    }
+
+    .ws-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border-strong);
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 7.3pt;
+      color: var(--text-primary);
+      padding: 1.5px 2px;
+      outline: none;
+    }
+
+    .ws-input:focus {
+      background-color: var(--ugb-tint);
+      border-bottom-color: var(--ugb-blue);
+    }
+
+    .profile-toggle {
+      width: 100%;
+      font-family: var(--font-display);
+      font-size: 6.7pt;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+      transition: background-color 0.12s ease;
+    }
+
+    .profile-toggle.is-user {
+      background-color: var(--ugb-crimson-soft);
+      color: var(--ugb-crimson);
+      border-color: #FECACA;
+    }
+
+    .profile-toggle.is-stake {
+      background-color: var(--ugb-tint);
+      color: var(--ugb-navy);
+      border-color: #C8D7F0;
+    }
+
+    .ws-subhead {
+      font-family: var(--font-display);
+      font-size: 6.9pt;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 1.4mm;
+    }
+
+    /* Tabla interactiva de hallazgos (4 filas) */
+    .ws-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border-strong);
+      font-size: 7.2pt;
+      margin-bottom: 2.4mm;
+    }
+
+    .ws-table thead th {
+      background-color: var(--ugb-navy);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 6.5pt;
+      font-weight: 600;
+      text-align: left;
+      padding: 1.5mm 1.6mm;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .ws-table thead th.th-center { text-align: center; }
+    .ws-table thead th:last-child { border-right: none; }
+
+    .ws-table tbody td {
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      padding: 1.1mm 1.5mm;
+      vertical-align: middle;
+    }
+
+    .ws-table tbody td:last-child {
+      border-right: none;
+      text-align: center;
+    }
+
+    .ws-num-cell {
+      font-family: var(--font-display);
+      font-size: 6.9pt;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      text-align: center;
+      background-color: var(--surface-bg);
+    }
+
+    .tbl-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 7.1pt;
+      color: var(--text-primary);
+      padding: 1.5px 2px;
+    }
+
+    .tbl-input:focus { background-color: var(--ugb-tint); }
+
+    .type-pill,
+    .prio-pill {
+      font-family: var(--font-display);
+      font-size: 6.3pt;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      min-width: 62px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tp-dolor { background-color: var(--ugb-crimson-soft); color: var(--ugb-crimson); border-color: #FECACA; }
+    .tp-nec   { background-color: var(--ugb-tint); color: var(--ugb-blue); border-color: #C8D7F0; }
+    .tp-rest  { background-color: var(--ugb-amber-soft); color: var(--ugb-amber); border-color: #FDE68A; }
+    .tp-opor  { background-color: var(--ugb-emerald-soft); color: var(--ugb-emerald); border-color: #A7F3D0; }
+
+    .pr-alta  { background-color: var(--ugb-crimson-soft); color: var(--ugb-crimson); border-color: #FECACA; }
+    .pr-media { background-color: var(--ugb-amber-soft); color: var(--ugb-amber); border-color: #FDE68A; }
+    .pr-baja  { background-color: var(--surface-bg); color: var(--text-secondary); border-color: var(--border-strong); }
+
+    /* Mini Mapa de Empatía 2x2 */
+    .empathy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2mm;
+      margin-bottom: 2.2mm;
+    }
+
+    .empathy-cell {
+      background-color: var(--surface-bg);
+      border: 1px solid var(--border-light);
+      border-top: 2.5px solid var(--ugb-blue);
+      border-radius: 4px;
+      padding: 1.6mm 2.2mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .empathy-cell.ec-crimson { border-top-color: var(--ugb-crimson); }
+    .empathy-cell.ec-navy    { border-top-color: var(--ugb-navy); }
+    .empathy-cell.ec-emerald { border-top-color: var(--ugb-emerald); }
+
+    .empathy-cell label {
+      font-family: var(--font-display);
+      font-size: 6.5pt;
+      font-weight: 700;
+      color: var(--ugb-navy);
+      margin-bottom: 1mm;
+    }
+
+    .empathy-ta {
+      width: 100%;
+      height: 11.5mm;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 7pt;
+      line-height: 1.32;
+      color: var(--text-primary);
+      padding: 0;
+    }
+
+    .empathy-ta:focus { background-color: #FFFFFF; }
+
+    /* Barra de Resumen Reactiva */
+    .summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--ugb-tint);
+      border: 1px solid #C8D7F0;
+      border-radius: 4px;
+      padding: 1.5mm 2.6mm;
+      margin-bottom: 2mm;
+      font-size: 7.1pt;
+      color: var(--ugb-navy);
+    }
+
+    .summary-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .summary-metrics strong {
+      font-family: var(--font-display);
+    }
+
+    .m-dolor strong { color: var(--ugb-crimson); }
+    .m-alta strong  { color: var(--ugb-amber); }
+
+    .ready-badge {
+      font-family: var(--font-display);
+      font-size: 6.6pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .rb-draft { background-color: #FFFFFF; color: var(--text-muted); border-color: var(--border-strong); }
+    .rb-ready { background-color: var(--ugb-emerald-soft); color: var(--ugb-emerald); border-color: #A7F3D0; }
+
+    /* 3 micro-checkboxes */
+    .checks-row {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2mm;
+    }
+
+    .micro-check {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--surface-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 1.3mm 2mm;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 6.7pt;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .micro-check:hover { border-color: var(--ugb-blue); }
+
+    .micro-check.checked {
+      background-color: var(--ugb-emerald-soft);
+      border-color: #A7F3D0;
+      color: var(--ugb-emerald);
+      font-weight: 600;
+    }
+
+    .mc-box {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      border: 1.3px solid #94A3B8;
+      background-color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 700;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .micro-check.checked .mc-box {
+      background-color: var(--ugb-emerald);
+      border-color: var(--ugb-emerald);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA FIJO AL FONDO DE CADA HOJA
+       ========================================================================== */
+    .page-footer {
+      margin-top: 2.5mm;
+      padding-top: 2mm;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      color: var(--text-muted);
+    }
+
+    .page-footer strong {
+      color: var(--ugb-navy);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       REGLAS ESTRICTAS DE IMPRESIÓN / EXPORTACIÓN A PDF (CARTA — 3 HOJAS)
+       ========================================================================== */
+    @page {
+      size: letter;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background-color: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .toolbar,
+      .no-print {
+        display: none !important;
+      }
+
+      .pages-stage {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .page {
+        width: 215.9mm !important;
+        height: 279.4mm !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: transparent !important;
+      }
+    }
+
+    @media screen and (max-width: 860px) {
+      .pages-stage {
+        align-items: flex-start;
+        overflow-x: auto;
+      }
+      .toolbar { padding: 0 12px; }
+      .toolbar-title { display: none; }
+    }
+  </style>
+</head>
+<body>
+<!-- ========================================================================
+       BARRA SUPERIOR FIJA (SOLO EN PANTALLA — .no-print)
+       ======================================================================== -->
+<header class="toolbar no-print" role="banner">
+<div class="toolbar-left">
+<span class="toolbar-badge">Guía de Práctica · Role to Hire Kit</span>
+<span class="toolbar-title">Entrevistas a Usuarios y Stakeholders</span>
+</div>
+<div class="toolbar-actions">
+<button class="btn-toolbar btn-print" id="btnPrintPdf" title="Guardar como PDF o imprimir en tamaño Carta" type="button">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect height="8" width="12" x="6" y="14"></rect>
+</svg>
+        Guardar como PDF / Imprimir
+      </button>
+<button class="btn-toolbar btn-download" id="btnDownloadHtml" title="Descargar archivo HTML autónomo" type="button">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+        Descargar archivo .HTML
+      </button>
+</div>
+</header>
+<main class="pages-stage">
+<!-- ======================================================================
+         PÁGINA 1: FUNDAMENTO TEÓRICO Y ARQUITECTURA DE LA PRÁCTICA
+         ====================================================================== -->
+<article class="page" id="page-1">
+<div class="top-accent"></div>
+<div class="page-body">
+<!-- 1. Encabezado Institucional -->
+<header class="doc-header">
+<div class="eyebrow-row">
+<span class="eyebrow">UNIVERSIDAD GERARDO BARRIOS · BIBLIOTECA ROLE TO HIRE KIT</span>
+<span class="header-pill">DESCUBRIMIENTO · UX &amp; PRODUCTO</span>
+</div>
+<h1 class="doc-title">Entrevistas a Usuarios y Stakeholders</h1>
+<p class="doc-subtitle">Investigación cualitativa para descubrir necesidades reales, alinear expectativas de negocio y fundamentar decisiones de diseño y producto.</p>
+</header>
+<!-- 2. Cinta de Metadatos (5 columnas) -->
+<div class="meta-strip">
+<div class="meta-cell">
+<span class="meta-label">Asignatura</span>
+<span class="meta-value">ISW I · ISW II</span>
+</div>
+<div class="meta-cell">
+<span class="meta-label">Fase</span>
+<span class="meta-value">Comprender / Descubrimiento</span>
+</div>
+<div class="meta-cell">
+<span class="meta-label">Roles Clave</span>
+<span class="meta-value">PO · UX/UI · Célula</span>
+</div>
+<div class="meta-cell">
+<span class="meta-label">Duración</span>
+<span class="meta-value">30–45 min / sesión</span>
+</div>
+<div class="meta-cell">
+<span class="meta-label">Entregable</span>
+<span class="meta-value">Guión + Mapa de Empatía</span>
+</div>
+</div>
+<!-- 3. Sección 01: ¿Por qué y para qué realizar entrevistas? -->
+<section class="section">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">01</span>
+<h2 class="section-title">¿Por qué y para qué realizar entrevistas?</h2>
+</div>
+</div>
+<p>
+            Dentro de la fase <strong>Comprender del Design Sprint</strong> (Knapp et al., 2016; Design Sprints, 2017), las entrevistas cualitativas permiten ganar empatía genuina y construir un entendimiento compartido del problema antes de escribir una sola línea de código. Para obtener una visión completa del reto, la célula debe entrevistar a dos perfiles complementarios: <strong>Usuarios Finales</strong> (flujo de trabajo diario, puntos de dolor y emociones) y <strong>Stakeholders</strong> (objetivos de negocio, alcance, restricciones y criterios de éxito).
+          </p>
+<div class="compare-grid">
+<div class="compare-card is-without">
+<h3 class="compare-title">Sin entrevistas estructuradas</h3>
+<ul class="compare-list">
+<li>Decisiones basadas en suposiciones internas del equipo.</li>
+<li>Sesgo de confirmación al validar solo ideas propias.</li>
+<li>Funcionalidades costosas que nadie utiliza en la práctica.</li>
+</ul>
+</div>
+<div class="compare-card is-with">
+<h3 class="compare-title">Con entrevistas a usuarios y stakeholders</h3>
+<ul class="compare-list">
+<li>Evidencia directa y citas reales que justifican el diseño.</li>
+<li>Empatía real con los dolores diarios y metas del negocio.</li>
+<li>Mapa de experiencia claro y Product Backlog priorizado.</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 4. Sección 02: Arquitectura de la Práctica (SVG Vectorial) -->
+<section class="section">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">02</span>
+<h2 class="section-title">Arquitectura de la Práctica y Síntesis en Mapa de Empatía</h2>
+</div>
+</div>
+<div class="svg-frame">
+<svg aria-label="Flujo de entrevistas a Stakeholders y Usuarios Finales hacia 4 etapas y síntesis en Mapa de Empatía 2x2" class="svg-diagram" role="img" viewbox="0 0 740 178" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrNavy" markerheight="5.5" markerwidth="5.5" orient="auto" refx="7" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1B4596"></path>
+</marker>
+<style>
+                  .s-act-h { font-family: 'Poppins', sans-serif; font-size: 7.8px; font-weight: 700; fill: #FFFFFF; }
+                  .s-act-d { font-family: 'Inter', sans-serif; font-size: 6.7px; font-weight: 400; fill: #475569; }
+                  .s-num   { font-family: 'Poppins', sans-serif; font-size: 7.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+                  .s-sttl  { font-family: 'Poppins', sans-serif; font-size: 7.6px; font-weight: 700; fill: #0F2D6B; text-anchor: middle; }
+                  .s-sdsc  { font-family: 'Inter', sans-serif; font-size: 6.6px; font-weight: 400; fill: #475569; text-anchor: middle; }
+                  .s-em-h  { font-family: 'Poppins', sans-serif; font-size: 7.4px; font-weight: 700; fill: #0F2D6B; text-anchor: middle; }
+                  .s-em-t  { font-family: 'Poppins', sans-serif; font-size: 7.3px; font-weight: 700; fill: #1E293B; text-anchor: middle; }
+                  .s-em-s  { font-family: 'Inter', sans-serif; font-size: 6.2px; font-weight: 400; fill: #64748B; text-anchor: middle; }
+                </style>
+</defs>
+<!-- ===== COLUMNA IZQUIERDA: DOS ACTORES CLAVE ===== -->
+<!-- Stakeholders -->
+<rect fill="#FFFFFF" height="66" rx="5" stroke="#0F2D6B" stroke-width="1.2" width="134" x="6" y="14"></rect>
+<path d="M 6 19 Q 6 14 11 14 L 135 14 Q 140 14 140 19 L 140 34 L 6 34 Z" fill="#0F2D6B"></path>
+<text class="s-act-h" x="14" y="27">Stakeholders</text>
+<text class="s-act-d" x="14" y="48">• Visión y metas de negocio</text>
+<text class="s-act-d" x="14" y="60">• Restricciones y alcance</text>
+<text class="s-act-d" x="14" y="72">• Criterios de éxito</text>
+<!-- Usuarios Finales -->
+<rect fill="#FFFFFF" height="66" rx="5" stroke="#B91C2E" stroke-width="1.2" width="134" x="6" y="96"></rect>
+<path d="M 6 101 Q 6 96 11 96 L 135 96 Q 140 96 140 101 L 140 116 L 6 116 Z" fill="#B91C2E"></path>
+<text class="s-act-h" x="14" y="109">Usuarios Finales</text>
+<text class="s-act-d" x="14" y="130">• Contexto y tareas reales</text>
+<text class="s-act-d" x="14" y="142">• Puntos de dolor diarios</text>
+<text class="s-act-d" x="14" y="154">• Emociones y fricciones</text>
+<!-- Flechas convergentes hacia el flujo -->
+<path d="M 140 47 L 154 47 L 154 88 L 166 88" fill="none" marker-end="url(#arrNavy)" stroke="#1B4596" stroke-width="1.4"></path>
+<path d="M 140 129 L 154 129 L 154 88" fill="none" stroke="#1B4596" stroke-width="1.4"></path>
+<!-- ===== CENTRO: FLUJO HORIZONTAL DE 4 ETAPAS ===== -->
+<!-- Etapa 1 -->
+<rect fill="#FFFFFF" height="80" rx="5" stroke="#CBD5E1" stroke-width="1.1" width="84" x="170" y="48"></rect>
+<circle cx="212" cy="64" fill="#0F2D6B" r="9"></circle>
+<text class="s-num" x="212" y="67">1</text>
+<text class="s-sttl" x="212" y="88">Preparar</text>
+<text class="s-sttl" x="212" y="98">Guión</text>
+<text class="s-sdsc" x="212" y="113">Preguntas</text>
+<text class="s-sdsc" x="212" y="122">abiertas</text>
+<line marker-end="url(#arrNavy)" stroke="#1B4596" stroke-width="1.4" x1="254" x2="267" y1="88" y2="88"></line>
+<!-- Etapa 2 -->
+<rect fill="#FFFFFF" height="80" rx="5" stroke="#CBD5E1" stroke-width="1.1" width="84" x="271" y="48"></rect>
+<circle cx="313" cy="64" fill="#1B4596" r="9"></circle>
+<text class="s-num" x="313" y="67">2</text>
+<text class="s-sttl" x="313" y="93">Entrevistar</text>
+<text class="s-sdsc" x="313" y="113">Escucha activa</text>
+<text class="s-sdsc" x="313" y="122">Regla 80/20</text>
+<line marker-end="url(#arrNavy)" stroke="#1B4596" stroke-width="1.4" x1="355" x2="368" y1="88" y2="88"></line>
+<!-- Etapa 3 -->
+<rect fill="#F1F5FB" height="80" rx="5" stroke="#1B4596" stroke-width="1.2" width="84" x="372" y="48"></rect>
+<circle cx="414" cy="64" fill="#1B4596" r="9"></circle>
+<text class="s-num" x="414" y="67">3</text>
+<text class="s-sttl" x="414" y="93">Sintetizar</text>
+<text class="s-sdsc" x="414" y="113">Mapa de</text>
+<text class="s-sdsc" x="414" y="122">Empatía</text>
+<line marker-end="url(#arrNavy)" stroke="#1B4596" stroke-width="1.4" x1="456" x2="469" y1="88" y2="88"></line>
+<!-- Etapa 4 -->
+<rect fill="#0F2D6B" height="80" rx="5" stroke="#0F2D6B" stroke-width="1.1" width="84" x="473" y="48"></rect>
+<circle cx="515" cy="64" fill="#FFFFFF" r="9"></circle>
+<text class="s-num" style="fill:#0F2D6B;" x="515" y="67">4</text>
+<text class="s-sttl" style="fill:#FFFFFF;" x="515" y="93">Accionar</text>
+<text class="s-sdsc" style="fill:#DBEAFE;" x="515" y="113">Preguntas HMW</text>
+<text class="s-sdsc" style="fill:#DBEAFE;" x="515" y="122">y Backlog</text>
+<!-- Conector hacia Mapa de Empatía -->
+<line marker-end="url(#arrNavy)" stroke="#1B4596" stroke-dasharray="3,2" stroke-width="1.4" x1="557" x2="571" y1="88" y2="88"></line>
+<!-- ===== DERECHA: MINI MAPA DE EMPATÍA 2x2 ===== -->
+<rect fill="#FFFFFF" height="148" rx="6" stroke="#CBD5E1" stroke-width="1.2" width="158" x="576" y="14"></rect>
+<text class="s-em-h" x="655" y="30">Síntesis en Mapa de Empatía</text>
+<!-- Cuadrante 1: Dice -->
+<rect fill="#F1F5FB" height="54" rx="4" stroke="#C8D7F0" stroke-width="1" width="68" x="584" y="38"></rect>
+<text class="s-em-t" style="fill:#0F2D6B;" x="618" y="59">DICE</text>
+<text class="s-em-s" x="618" y="72">Citas literales</text>
+<text class="s-em-s" x="618" y="82">y frases clave</text>
+<!-- Cuadrante 2: Piensa -->
+<rect fill="#F8FAFC" height="54" rx="4" stroke="#CBD5E1" stroke-width="1" width="68" x="658" y="38"></rect>
+<text class="s-em-t" style="fill:#1B4596;" x="692" y="59">PIENSA</text>
+<text class="s-em-s" x="692" y="72">Metas y dudas</text>
+<text class="s-em-s" x="692" y="82">principales</text>
+<!-- Cuadrante 3: Hace -->
+<rect fill="#ECFDF5" height="54" rx="4" stroke="#A7F3D0" stroke-width="1" width="68" x="584" y="98"></rect>
+<text class="s-em-t" style="fill:#047857;" x="618" y="119">HACE</text>
+<text class="s-em-s" x="618" y="132">Acciones y</text>
+<text class="s-em-s" x="618" y="142">herramientas</text>
+<!-- Cuadrante 4: Siente -->
+<rect fill="#FEF2F2" height="54" rx="4" stroke="#FECACA" stroke-width="1" width="68" x="658" y="98"></rect>
+<text class="s-em-t" style="fill:#B91C2E;" x="692" y="119">SIENTE</text>
+<text class="s-em-s" x="692" y="132">Frustraciones</text>
+<text class="s-em-s" x="692" y="142">y motivaciones</text>
+</svg>
+</div>
+</section>
+<!-- 5. Callout Regla de Oro 80/20 y Preguntas Neutras -->
+<div class="golden-callout">
+<h3 class="golden-title">Regla de Oro 80/20 y Preguntas Neutras</h3>
+<p class="golden-text">
+            Durante la sesión, <strong>el entrevistado debe hablar el 80% del tiempo</strong> y el entrevistador solo el 20% para guiar y repreguntar. Formula preguntas abiertas centradas en experiencias pasadas reales, nunca en opiniones hipotéticas.
+          </p>
+<div class="golden-contrast">
+<div class="gc-bad">
+<strong>Evitar (sesgada):</strong> «¿Usarías una app que haga X?»
+            </div>
+<div class="gc-good">
+<strong>Preferir (abierta):</strong> «Cuéntame la última vez que intentaste hacer X; ¿qué fue lo más difícil?»
+            </div>
+</div>
+</div>
+</div>
+<footer class="page-footer">
+<span><strong>Biblioteca Pedagógica Role to Hire · Universidad Gerardo Barrios</strong></span>
+<span><strong>Página 1 de 3</strong></span>
+</footer>
+</article>
+<!-- ======================================================================
+         PÁGINA 2: GUÍA PASO A PASO + EJEMPLO APLICADO
+         ====================================================================== -->
+<article class="page" id="page-2">
+<div class="top-accent"></div>
+<div class="page-body">
+<!-- 1. Running Header -->
+<header class="running-header">
+<span class="running-left">Entrevistas a Usuarios y Stakeholders</span>
+<span class="running-right">Guía Operativa</span>
+</header>
+<!-- 2. Sección 03: Cómo llevarla a cabo paso a paso -->
+<section class="section">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">03</span>
+<h2 class="section-title">Cómo llevarla a cabo paso a paso</h2>
+</div>
+</div>
+<div class="steps-list">
+<div class="step-row">
+<div class="step-num">01</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Definir objetivo y muestra de participantes</h3>
+<span class="step-time">15 min</span>
+</div>
+<p class="step-desc">Aclarar qué hipótesis o proceso se quiere entender. Seleccionar <strong>2–3 stakeholders clave</strong> (decisores o expertos de dominio) y al menos <strong>5 usuarios finales</strong> representativos del reto.</p>
+</div>
+</div>
+<div class="step-row">
+<div class="step-num">02</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Diseñar el guión semiestructurado</h3>
+<span class="step-time">25 min</span>
+</div>
+<p class="step-desc">Organizar <strong>6–8 preguntas abiertas</strong> en 4 bloques: rompehielos, contexto actual, puntos de dolor y expectativas. Evitar preguntas cerradas de sí/no o que vendan la solución.</p>
+</div>
+</div>
+<div class="step-row">
+<div class="step-num">03</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Coordinar logística y consentimiento</h3>
+<span class="step-time">10 min</span>
+</div>
+<p class="step-desc">Asignar roles en la célula: <strong>1 Entrevistador</strong> (conduce y mantiene contacto visual) y <strong>1–2 Tomadores de notas</strong> (registran citas textuales y emociones). Solicitar permiso antes de grabar.</p>
+</div>
+</div>
+<div class="step-row">
+<div class="step-num">04</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Ejecutar la entrevista con escucha activa</h3>
+<span class="step-time">30 min / sesión</span>
+</div>
+<p class="step-desc">Aplicar la <strong>regla 80/20</strong>, tolerar silencios de 3–5 segundos para que el entrevistado profundice y usar repreguntas como <em>«¿Por qué ocurrió eso?»</em> o <em>«¿Qué hiciste después?»</em>.</p>
+</div>
+</div>
+<div class="step-row">
+<div class="step-num">05</div>
+<div>
+<div class="step-top">
+<h3 class="step-title">Sintetizar hallazgos en Mapa de Empatía e Insights</h3>
+<span class="step-time">30 min</span>
+</div>
+<p class="step-desc">Consolidar notas el mismo día, clasificar lo que el participante <strong>dice, piensa, hace y siente</strong>, identificar patrones repetidos y convertirlos en preguntas <strong>HMW</strong> o criterios para el Product Backlog.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Sección 04: Ejemplo Ilustrativo -->
+<section class="section" style="margin-bottom: 0; margin-top: auto;">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">04</span>
+<h2 class="section-title">Ejemplo Ilustrativo · Célula Ágil #04 (Sistema de Reservas de Laboratorios UGB)</h2>
+</div>
+</div>
+<table aria-label="Ejemplo de síntesis de entrevistas a usuarios y stakeholders" class="editorial-table">
+<thead>
+<tr>
+<th style="width: 18%;">Perfil</th>
+<th style="width: 30%;">Cita textual / Evidencia</th>
+<th style="width: 24%;">Punto de dolor detectado</th>
+<th style="width: 28%;">Insight para HMW / Backlog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<span class="profile-tag pt-stake">Stakeholder</span>
+<span class="profile-sub">Coord. Labs</span>
+</td>
+<td class="quote-cell">«Cada inicio de ciclo chocan 2 o 3 grupos en el mismo laboratorio.»</td>
+<td>Falta de visibilidad centralizada de horarios ocupados.</td>
+<td>Validar disponibilidad en tiempo real antes de confirmar reserva.</td>
+</tr>
+<tr>
+<td>
+<span class="profile-tag pt-user">Usuario</span>
+<span class="profile-sub">Docente</span>
+</td>
+<td class="quote-cell">«Lleno un formulario en papel y me confirman dos días después.»</td>
+<td>Tiempo de espera alto e incertidumbre en la aprobación.</td>
+<td>Flujo de reserva autoservicio con confirmación inmediata.</td>
+</tr>
+<tr>
+<td>
+<span class="profile-tag pt-user">Usuario</span>
+<span class="profile-sub">Estudiante</span>
+</td>
+<td class="quote-cell">«Llego al aula y la mitad de las PCs no tienen el IDE instalado.»</td>
+<td>Desconocimiento del software disponible en cada laboratorio.</td>
+<td>Mostrar ficha técnica y software instalado por aula al reservar.</td>
+</tr>
+<tr>
+<td>
+<span class="profile-tag pt-stake">Stakeholder</span>
+<span class="profile-sub">Soporte TI</span>
+</td>
+<td class="quote-cell">«Nos avisan de fallas en equipos justo cuando empieza la práctica.»</td>
+<td>Reportes reactivos sin trazabilidad por laboratorio.</td>
+<td>Habilitar reporte rápido de incidencias ligado al aula reservada.</td>
+</tr>
+</tbody>
+</table>
+<div class="reading-box">
+<strong>Lectura clave:</strong> Contrastar la perspectiva de <strong>Stakeholders</strong> (reglas operativas, choques de horario y soporte) con la de <strong>Usuarios Finales</strong> (esperas y falta de información técnica del aula) reveló requisitos críticos de alto valor antes de diseñar pantallas o escribir código.
+          </div>
+</section>
+</div>
+<footer class="page-footer">
+<span><strong>Biblioteca Pedagógica Role to Hire · Universidad Gerardo Barrios</strong></span>
+<span><strong>Página 2 de 3</strong></span>
+</footer>
+</article>
+<!-- ======================================================================
+         PÁGINA 3: DE ESTUDIANTE A ESTUDIANTE + HOJA DE TRABAJO INTERACTIVA
+         ====================================================================== -->
+<article class="page" id="page-3">
+<div class="top-accent"></div>
+<div class="page-body">
+<!-- 1. Running Header -->
+<header class="running-header">
+<span class="running-left">Entrevistas a Usuarios y Stakeholders</span>
+<span class="running-right">Herramienta de Trabajo</span>
+</header>
+<!-- 2. Sección 05: Consejos de Estudiante a Estudiante (2x2) -->
+<section class="section" style="margin-bottom: 3mm;">
+<div class="section-head">
+<div class="section-head-left">
+<span class="section-num">05</span>
+<h2 class="section-title">Consejos de Estudiante a Estudiante</h2>
+</div>
+</div>
+<div class="tips-grid">
+<div class="tip-card">
+<h4>1. No preguntes por el futuro, pregunta por el pasado</h4>
+<p>En vez de «¿usarías esta función?», pide «cuéntame cómo lo resolviste la última semana» para obtener hechos reales y no cortesías.</p>
+</div>
+<div class="tip-card is-crimson">
+<h4>2. Nunca entrevistes solo</h4>
+<p>Si preguntas y escribes a la vez pierdes señales no verbales; repartan los roles de Entrevistador y Tomador de notas en cada sesión.</p>
+</div>
+<div class="tip-card is-crimson">
+<h4>3. Abraza el silencio incómodo</h4>
+<p>Tras una respuesta breve, espera 3 segundos antes de hablar; casi siempre el entrevistado agrega el dato más valioso.</p>
+</div>
+<div class="tip-card">
+<h4>4. Sintetiza en menos de 24 horas</h4>
+<p>Si dejan pasar varios días, olvidarán el tono y contexto; vacíen las citas al Mapa de Empatía el mismo día.</p>
+</div>
+</div>
+</section>
+<!-- 3. Sección 06: Hoja de Trabajo Interactiva -->
+<section class="section" style="flex: 1; display: flex; flex-direction: column; margin-bottom: 0; min-height: 0;">
+<div class="section-head" style="margin-bottom: 2mm;">
+<div class="section-head-left">
+<span class="section-num">06</span>
+<h2 class="section-title">Hoja de Trabajo Interactiva: Guión y Matriz de Síntesis</h2>
+</div>
+<div class="ws-actions no-print">
+<button class="btn-ws btn-ws-sample" id="btnLoadSample" title="Cargar datos ilustrativos de la Célula #04" type="button">Cargar ejemplo</button>
+<button class="btn-ws btn-ws-clear" id="btnClearSheet" title="Reiniciar campos y estados para imprimir en blanco" type="button">Limpiar hoja</button>
+</div>
+</div>
+<div class="worksheet-panel">
+<!-- Barra de contexto (4 campos) -->
+<div class="ws-meta-grid">
+<div class="ws-field">
+<label for="wsProject">Proyecto / Reto</label>
+<input class="ws-input" id="wsProject" placeholder="Ej. Reservas de Labs UGB" type="text" value=""/>
+</div>
+<div class="ws-field">
+<label for="wsInterviewee">Nombre del entrevistado</label>
+<input class="ws-input" id="wsInterviewee" placeholder="Nombre o código (U1)" type="text" value=""/>
+</div>
+<div class="ws-field">
+<label>Perfil (clic para cambiar)</label>
+<button class="profile-toggle is-user" data-profile="user" id="btnProfileToggle" type="button">Usuario Final</button>
+</div>
+<div class="ws-field">
+<label for="wsDateRoles">Fecha y Roles en sala</label>
+<input class="ws-input" id="wsDateRoles" placeholder="Ej. 10/12 · Ent: Ana / Notas: Luis" type="text" value=""/>
+</div>
+</div>
+<!-- Tabla interactiva de Hallazgos (4 filas) -->
+<div class="ws-subhead">A. Registro de Preguntas, Evidencia y Clasificación (clic en Tipo / Prioridad)</div>
+<table aria-label="Matriz interactiva de hallazgos de entrevista" class="ws-table" id="findingsTable">
+<thead>
+<tr>
+<th class="th-center" style="width: 5%;">#</th>
+<th style="width: 31%;">Pregunta / Tema explorado</th>
+<th style="width: 36%;">Cita textual o evidencia observada</th>
+<th class="th-center" style="width: 15%;">Tipo</th>
+<th class="th-center" style="width: 13%;">Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="ws-num-cell">1</td>
+<td><input class="tbl-input q-input" placeholder="Ej. ¿Cómo solicitas un aula hoy?" type="text" value=""/></td>
+<td><input class="tbl-input ev-input" placeholder="Cita textual o conducta observada..." type="text" value=""/></td>
+<td style="text-align:center;"><button class="type-pill tp-dolor" data-type="0" type="button">Dolor</button></td>
+<td><button class="prio-pill pr-alta" data-prio="0" type="button">Alta</button></td>
+</tr>
+<tr>
+<td class="ws-num-cell">2</td>
+<td><input class="tbl-input q-input" placeholder="Pregunta abierta o tema explorado..." type="text" value=""/></td>
+<td><input class="tbl-input ev-input" placeholder="Cita textual o conducta observada..." type="text" value=""/></td>
+<td style="text-align:center;"><button class="type-pill tp-nec" data-type="1" type="button">Necesidad</button></td>
+<td><button class="prio-pill pr-media" data-prio="1" type="button">Media</button></td>
+</tr>
+<tr>
+<td class="ws-num-cell">3</td>
+<td><input class="tbl-input q-input" placeholder="Pregunta abierta o tema explorado..." type="text" value=""/></td>
+<td><input class="tbl-input ev-input" placeholder="Cita textual o conducta observada..." type="text" value=""/></td>
+<td style="text-align:center;"><button class="type-pill tp-rest" data-type="2" type="button">Restricción</button></td>
+<td><button class="prio-pill pr-media" data-prio="1" type="button">Media</button></td>
+</tr>
+<tr>
+<td class="ws-num-cell">4</td>
+<td><input class="tbl-input q-input" placeholder="Pregunta abierta o tema explorado..." type="text" value=""/></td>
+<td><input class="tbl-input ev-input" placeholder="Cita textual o conducta observada..." type="text" value=""/></td>
+<td style="text-align:center;"><button class="type-pill tp-opor" data-type="3" type="button">Oportunidad</button></td>
+<td><button class="prio-pill pr-baja" data-prio="2" type="button">Baja</button></td>
+</tr>
+</tbody>
+</table>
+<!-- Mini Mapa de Empatía 2x2 Editable -->
+<div class="ws-subhead">B. Mini Mapa de Empatía</div>
+<div class="empathy-grid">
+<div class="empathy-cell ec-navy">
+<label for="emDice">Qué DICE (frases clave)</label>
+<textarea class="empathy-ta" id="emDice" placeholder="Citas directas del entrevistado..."></textarea>
+</div>
+<div class="empathy-cell ec-emerald">
+<label for="emHace">Qué HACE (acciones / herramientas actuales)</label>
+<textarea class="empathy-ta" id="emHace" placeholder="Pasos reales, hojas de cálculo, formularios..."></textarea>
+</div>
+<div class="empathy-cell">
+<label for="emPiensa">Qué PIENSA (preocupaciones / metas)</label>
+<textarea class="empathy-ta" id="emPiensa" placeholder="Qué le preocupa o qué espera lograr..."></textarea>
+</div>
+<div class="empathy-cell ec-crimson">
+<label for="emSiente">Qué SIENTE (frustraciones / motivaciones)</label>
+<textarea class="empathy-ta" id="emSiente" placeholder="Emociones percibidas durante la sesión..."></textarea>
+</div>
+</div>
+<!-- Barra de Resumen Reactiva -->
+<div aria-live="polite" class="summary-bar">
+<div class="summary-metrics">
+<span>Hallazgos registrados: <strong id="cntFindings">0 / 4</strong></span>
+<span class="m-dolor">Dolores detectados: <strong id="cntDolores">0</strong></span>
+<span class="m-alta">Prioridad Alta: <strong id="cntAlta">0</strong></span>
+</div>
+<span class="ready-badge rb-draft" id="readyBadge">En borrador</span>
+</div>
+<!-- 3 Micro-checkboxes de calidad -->
+<div aria-label="Verificación de calidad de la entrevista" class="checks-row" role="group">
+<button aria-pressed="false" class="micro-check" type="button">
+<span aria-hidden="true" class="mc-box">✓</span>
+<span>Consentimiento informado solicitado</span>
+</button>
+<button aria-pressed="false" class="micro-check" type="button">
+<span aria-hidden="true" class="mc-box">✓</span>
+<span>Preguntas abiertas sin sesgo de confirmación</span>
+</button>
+<button aria-pressed="false" class="micro-check" type="button">
+<span aria-hidden="true" class="mc-box">✓</span>
+<span>Insights listos para HMW / Backlog</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<footer class="page-footer">
+<span><strong>Biblioteca Pedagógica Role to Hire · Universidad Gerardo Barrios</strong></span>
+<span><strong>Página 3 de 3</strong></span>
+</footer>
+</article>
+</main>
+<script>
+    /**
+     * Lógica interactiva autocontenida para "Entrevistas a Usuarios y Stakeholders":
+     * 1. Toggle de Perfil ("Usuario Final" / "Stakeholder").
+     * 2. Rotación de Tipo ("Dolor", "Necesidad", "Restricción", "Oportunidad") y Prioridad ("Alta", "Media", "Baja").
+     * 3. Recálculo en vivo de Hallazgos registrados, Dolores detectados, Prioridad Alta y estado de síntesis.
+     * 4. Botones "Cargar ejemplo", "Limpiar hoja", "Guardar como PDF / Imprimir" y "Descargar archivo .HTML".
+     */
+    (function () {
+      const TYPE_CYCLE = [
+        { label: 'Dolor',       cls: 'type-pill tp-dolor' },
+        { label: 'Necesidad',   cls: 'type-pill tp-nec'   },
+        { label: 'Restricción', cls: 'type-pill tp-rest'  },
+        { label: 'Oportunidad', cls: 'type-pill tp-opor'  }
+      ];
+
+      const PRIO_CYCLE = [
+        { label: 'Alta',  cls: 'prio-pill pr-alta'  },
+        { label: 'Media', cls: 'prio-pill pr-media' },
+        { label: 'Baja',  cls: 'prio-pill pr-baja'  }
+      ];
+
+      const profileBtn   = document.getElementById('btnProfileToggle');
+      const rows         = document.querySelectorAll('#findingsTable tbody tr');
+      const empathyAreas = document.querySelectorAll('.empathy-ta');
+      const microChecks  = document.querySelectorAll('.micro-check');
+
+      const cntFindings  = document.getElementById('cntFindings');
+      const cntDolores   = document.getElementById('cntDolores');
+      const cntAlta      = document.getElementById('cntAlta');
+      const readyBadge   = document.getElementById('readyBadge');
+
+      function setType(btn, idx) {
+        const safe = idx % TYPE_CYCLE.length;
+        btn.setAttribute('data-type', String(safe));
+        btn.className = TYPE_CYCLE[safe].cls;
+        btn.textContent = TYPE_CYCLE[safe].label;
+      }
+
+      function setPrio(btn, idx) {
+        const safe = idx % PRIO_CYCLE.length;
+        btn.setAttribute('data-prio', String(safe));
+        btn.className = PRIO_CYCLE[safe].cls;
+        btn.textContent = PRIO_CYCLE[safe].label;
+      }
+
+      function setProfile(isStake) {
+        if (!profileBtn) return;
+        profileBtn.setAttribute('data-profile', isStake ? 'stake' : 'user');
+        profileBtn.className = isStake ? 'profile-toggle is-stake' : 'profile-toggle is-user';
+        profileBtn.textContent = isStake ? 'Stakeholder' : 'Usuario Final';
+      }
+
+      // Recalcula contadores y badge de preparación
+      function recalculateSummary() {
+        let filled = 0;
+        let dolores = 0;
+        let altas = 0;
+
+        rows.forEach(function (row) {
+          const qVal  = (row.querySelector('.q-input')?.value || '').trim();
+          const evVal = (row.querySelector('.ev-input')?.value || '').trim();
+          const typeIdx = parseInt(row.querySelector('.type-pill')?.getAttribute('data-type') || '0', 10);
+          const prioIdx = parseInt(row.querySelector('.prio-pill')?.getAttribute('data-prio') || '0', 10);
+
+          if (qVal.length > 0 || evVal.length > 0) {
+            filled++;
+            if (typeIdx === 0) dolores++;
+            if (prioIdx === 0) altas++;
+          }
+        });
+
+        let empathyFilled = 0;
+        empathyAreas.forEach(function (ta) {
+          if (ta.value.trim().length > 0) empathyFilled++;
+        });
+
+        if (cntFindings) cntFindings.textContent = filled + ' / 4';
+        if (cntDolores)  cntDolores.textContent  = String(dolores);
+        if (cntAlta)     cntAlta.textContent     = String(altas);
+
+        if (readyBadge) {
+          if (filled >= 2 && empathyFilled >= 2) {
+            readyBadge.className = 'ready-badge rb-ready';
+            readyBadge.textContent = 'Listo para síntesis';
+          } else {
+            readyBadge.className = 'ready-badge rb-draft';
+            readyBadge.textContent = 'En borrador';
+          }
+        }
+      }
+
+      // 1. Toggle de perfil
+      if (profileBtn) {
+        profileBtn.addEventListener('click', function () {
+          const isCurrentlyStake = profileBtn.getAttribute('data-profile') === 'stake';
+          setProfile(!isCurrentlyStake);
+        });
+      }
+
+      // 2. Eventos en filas de la matriz
+      rows.forEach(function (row) {
+        const typeBtn = row.querySelector('.type-pill');
+        const prioBtn = row.querySelector('.prio-pill');
+        const inputs  = row.querySelectorAll('.tbl-input');
+
+        if (typeBtn) {
+          typeBtn.addEventListener('click', function () {
+            const cur = parseInt(typeBtn.getAttribute('data-type') || '0', 10);
+            setType(typeBtn, cur + 1);
+            recalculateSummary();
+          });
+        }
+        if (prioBtn) {
+          prioBtn.addEventListener('click', function () {
+            const cur = parseInt(prioBtn.getAttribute('data-prio') || '0', 10);
+            setPrio(prioBtn, cur + 1);
+            recalculateSummary();
+          });
+        }
+        inputs.forEach(function (inp) {
+          inp.addEventListener('input', recalculateSummary);
+        });
+      });
+
+      // 3. Eventos en Mini Mapa de Empatía
+      empathyAreas.forEach(function (ta) {
+        ta.addEventListener('input', recalculateSummary);
+      });
+
+      // 4. Micro-checkboxes
+      microChecks.forEach(function (chk) {
+        chk.addEventListener('click', function () {
+          const on = chk.classList.toggle('checked');
+          chk.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+
+      // 5. Botón "Cargar ejemplo"
+      const btnSample = document.getElementById('btnLoadSample');
+      if (btnSample) {
+        btnSample.addEventListener('click', function () {
+          try {
+            document.getElementById('wsProject').value     = 'Reservas de Laboratorios UGB';
+            document.getElementById('wsInterviewee').value = 'Ing. Carlos M. (Docente)';
+            document.getElementById('wsDateRoles').value   = '10/12 · Ent: Andrea / Notas: Carlos';
+            setProfile(false);
+
+            const sampleRows = [
+              { q: '¿Cómo reservas un laboratorio hoy?', ev: '«Lleno un formulario en papel y confirman dos días después.»', type: 0, prio: 0 },
+              { q: '¿Qué pasa si hay choque de horario?', ev: '«Nos enteramos al llegar al aula con el grupo esperando.»', type: 0, prio: 0 },
+              { q: '¿Qué información necesitas del aula?', ev: '«Saber qué IDEs y compiladores están instalados en cada PC.»', type: 1, prio: 1 },
+              { q: '¿Cómo reportan equipos dañados?', ev: '«Avisamos por WhatsApp a TI cuando ya inició la práctica.»', type: 3, prio: 1 }
+            ];
+
+            rows.forEach(function (row, idx) {
+              const d = sampleRows[idx];
+              if (!d) return;
+              const qInp  = row.querySelector('.q-input');
+              const evInp = row.querySelector('.ev-input');
+              const tBtn  = row.querySelector('.type-pill');
+              const pBtn  = row.querySelector('.prio-pill');
+              if (qInp)  qInp.value  = d.q;
+              if (evInp) evInp.value = d.ev;
+              if (tBtn)  setType(tBtn, d.type);
+              if (pBtn)  setPrio(pBtn, d.prio);
+            });
+
+            document.getElementById('emDice').value   = '«Pierdo tiempo esperando confirmación y a veces el aula no tiene el software.»';
+            document.getElementById('emHace').value   = 'Llena formularios físicos y revisa disponibilidad preguntando en coordinación.';
+            document.getElementById('emPiensa').value = 'Quiere iniciar sus prácticas puntuales sin improvisar cambios de salón.';
+            document.getElementById('emSiente').value = 'Frustración por la incertidumbre y alivio si existiera confirmación inmediata.';
+
+            microChecks.forEach(function (chk) {
+              chk.classList.add('checked');
+              chk.setAttribute('aria-pressed', 'true');
+            });
+
+            recalculateSummary();
+          } catch (err) {
+            console.error('Error al cargar el ejemplo:', err);
+          }
+        });
+      }
+
+      // 6. Botón "Limpiar hoja"
+      const btnClear = document.getElementById('btnClearSheet');
+      if (btnClear) {
+        btnClear.addEventListener('click', function () {
+          try {
+            document.querySelectorAll('.ws-input, .tbl-input').forEach(function (inp) {
+              inp.value = '';
+            });
+            empathyAreas.forEach(function (ta) {
+              ta.value = '';
+            });
+            setProfile(false);
+            rows.forEach(function (row, idx) {
+              const tBtn = row.querySelector('.type-pill');
+              const pBtn = row.querySelector('.prio-pill');
+              if (tBtn) setType(tBtn, idx % TYPE_CYCLE.length);
+              if (pBtn) setPrio(pBtn, idx === 0 ? 0 : (idx < 3 ? 1 : 2));
+            });
+            microChecks.forEach(function (chk) {
+              chk.classList.remove('checked');
+              chk.setAttribute('aria-pressed', 'false');
+            });
+            recalculateSummary();
+          } catch (err) {
+            console.error('Error al limpiar la hoja:', err);
+          }
+        });
+      }
+
+      // 7. Botón "Guardar como PDF / Imprimir"
+      const btnPrint = document.getElementById('btnPrintPdf');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      // 8. Botón "Descargar archivo .HTML"
+      const btnDownload = document.getElementById('btnDownloadHtml');
+      if (btnDownload) {
+        btnDownload.addEventListener('click', function () {
+          try {
+            document.querySelectorAll('input').forEach(function (inp) {
+              inp.setAttribute('value', inp.value);
+            });
+            document.querySelectorAll('textarea').forEach(function (ta) {
+              ta.textContent = ta.value;
+            });
+
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Guia_Entrevistas_Usuarios_Stakeholders.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(function () {
+              URL.revokeObjectURL(url);
+            }, 1000);
+          } catch (err) {
+            console.error('Error al descargar el archivo HTML:', err);
+          }
+        });
+      }
+
+      // Inicialización
+      recalculateSummary();
+    })();
+  </script>
+</body></html>

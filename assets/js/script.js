@@ -21,6 +21,53 @@ reducedMotion.addEventListener('change', () => {
   }
 });
 
+// Practice-only loading transition: show on click and on direct entry.
+const practiceSplash = document.querySelector('.rth-practice-splash');
+const splashRoot = document.documentElement;
+const isPracticePath = path => /\/pages\/practicas\/[^/]+\.html$/i.test(path);
+const isPracticeDetail = Boolean(document.querySelector('main.detail-page'));
+let splashNavigating = false;
+let splashTimer;
+function resetPracticeSplash() {
+  clearTimeout(splashTimer);
+  splashNavigating = false;
+  splashRoot.classList.remove('rth-practice-loading', 'rth-practice-ready');
+}
+if (practiceSplash) {
+  if (isPracticeDetail && splashRoot.classList.contains('rth-practice-loading')) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!splashRoot.classList.contains('rth-practice-loading')) return;
+      splashTimer = setTimeout(() => {
+        splashRoot.classList.add('rth-practice-ready');
+        splashTimer = setTimeout(resetPracticeSplash, 180);
+      }, 260);
+    }));
+  }
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || reducedMotion.matches) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const destination = new URL(link.href, location.href);
+    if (destination.origin !== location.origin || destination.protocol !== location.protocol ||
+        !isPracticePath(destination.pathname) || destination.pathname === location.pathname) return;
+    event.preventDefault();
+    if (splashNavigating) return;
+    splashNavigating = true;
+    const title = link.querySelector('h3')?.textContent.trim() || link.dataset.practiceTitle || '';
+    practiceSplash.querySelector('.rth-splash-title').textContent = title;
+    splashRoot.classList.remove('rth-practice-ready');
+    splashRoot.classList.add('rth-practice-loading');
+    setTimeout(() => location.assign(destination.href), 180);
+    splashTimer = setTimeout(resetPracticeSplash, 2400);
+  }, true);
+  window.addEventListener('pageshow', event => { if (event.persisted) resetPracticeSplash(); });
+  window.addEventListener('pageswap', event => {
+    if (splashNavigating) event.viewTransition?.skipTransition();
+  });
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) resetPracticeSplash(); });
+}
+
 // Progressive page navigation motion, with native cross-document transitions.
 const pageMotionRoot = document.documentElement;
 const pageMotionMain = document.querySelector('main');
@@ -33,7 +80,7 @@ let pageEnterAnimation;
 if (nativePageMotion) {
   window.addEventListener('pagereveal', event => {
     if (!event.viewTransition) return;
-    if (reducedMotion.matches) { event.viewTransition.skipTransition(); return; }
+    if (reducedMotion.matches || isPracticeDetail) { event.viewTransition.skipTransition(); return; }
     pageMotionRoot.classList.add('rth-page-transition');
     event.viewTransition.finished.catch(() => {}).finally(() => {
       pageMotionRoot.classList.remove('rth-page-transition');

@@ -2,6 +2,28 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const allowed = {
+  '/pages/practicas/rth-013.html': 'pages/practicas/rth-013.html',
+  '/assets/documents/practices/rth-013/guia.pdf': 'assets/documents/practices/rth-013/guia.pdf',
+  '/assets/documents/practices/rth-013/interactiva.html': 'assets/documents/practices/rth-013/interactiva.html',
+  '/assets/documents/practices/rth-013/pagina-1.webp': 'assets/documents/practices/rth-013/pagina-1.webp',
+  '/assets/documents/practices/rth-013/pagina-2.webp': 'assets/documents/practices/rth-013/pagina-2.webp',
+  '/assets/documents/practices/rth-013/pagina-3.webp': 'assets/documents/practices/rth-013/pagina-3.webp',
+  '/assets/documents/practices/rth-013/plantilla.pdf': 'assets/documents/practices/rth-013/plantilla.pdf',
+  '/pages/practicas/rth-014.html': 'pages/practicas/rth-014.html',
+  '/assets/documents/practices/rth-014/guia.pdf': 'assets/documents/practices/rth-014/guia.pdf',
+  '/assets/documents/practices/rth-014/interactiva.html': 'assets/documents/practices/rth-014/interactiva.html',
+  '/assets/documents/practices/rth-014/pagina-1.webp': 'assets/documents/practices/rth-014/pagina-1.webp',
+  '/assets/documents/practices/rth-014/pagina-2.webp': 'assets/documents/practices/rth-014/pagina-2.webp',
+  '/assets/documents/practices/rth-014/pagina-3.webp': 'assets/documents/practices/rth-014/pagina-3.webp',
+  '/assets/documents/practices/rth-014/plantilla.pdf': 'assets/documents/practices/rth-014/plantilla.pdf',
+  '/pages/practicas/rth-015.html': 'pages/practicas/rth-015.html',
+  '/assets/documents/practices/rth-015/guia.pdf': 'assets/documents/practices/rth-015/guia.pdf',
+  '/assets/documents/practices/rth-015/interactiva.html': 'assets/documents/practices/rth-015/interactiva.html',
+  '/assets/documents/practices/rth-015/pagina-1.webp': 'assets/documents/practices/rth-015/pagina-1.webp',
+  '/assets/documents/practices/rth-015/pagina-2.webp': 'assets/documents/practices/rth-015/pagina-2.webp',
+  '/assets/documents/practices/rth-015/pagina-3.webp': 'assets/documents/practices/rth-015/pagina-3.webp',
+  '/assets/documents/practices/rth-015/plantilla.pdf': 'assets/documents/practices/rth-015/plantilla.pdf',
+
   '/assets/images/institucional/45-aniversario.webp': 'assets/images/institucional/45-aniversario.webp',
   '/assets/images/institucional/investigacion-estudiantil.webp': 'assets/images/institucional/investigacion-estudiantil.webp',
   '/assets/images/institucional/ugb.webp': 'assets/images/institucional/ugb.webp',
